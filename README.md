@@ -4,6 +4,10 @@
 
 Projeto desenvolvido em grupo como trabalho do curso técnico (TCC), unindo desenvolvimento de jogos web com conteúdo educativo de programação.
 
+## 🎮 Jogue online
+
+👉 **[dsmon-rpg.vercel.app](https://dsmon-rpg.vercel.app/)** — o jogo está disponível online, direto no navegador, sem instalar nada!
+
 ## 🕹️ Sobre o jogo
 
 No **DSMON RPG**, você explora um mundo aberto, captura criaturas chamadas **DSMONs** — cada uma inspirada em uma linguagem ou tecnologia, como Python, Java, PHP, Ruby e JavaScript —, monta sua equipe, batalha contra treinadores e líderes de ginásio e avança nas missões principais da campanha.
