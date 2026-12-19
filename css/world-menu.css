@@ -1,0 +1,14 @@
+/* Apenas a disposição do gerenciador de slots; botões usam .menu-button do menu inicial. */
+.dsmon-save-manager{position:absolute;inset:0;z-index:11000;display:flex;align-items:center;justify-content:center;
+ background:rgba(7,7,22,.93);padding:20px;overflow:auto;color:var(--white);font-family:var(--font-pixel)}
+.dsmon-save-manager.hidden{display:none!important}
+.dsmon-save-manager-card{width:min(720px,100%);max-height:94dvh;overflow:auto;display:flex;flex-direction:column;
+ align-items:center;gap:clamp(10px,2vh,18px);padding:16px;text-align:center}
+.dsmon-save-manager-card h2{font-family:var(--font-pixel);font-size:clamp(12px,2vw,22px);line-height:1.65;color:var(--yellow);margin:0}
+.dsmon-save-manager-card p{font-family:var(--font-pixel);color:var(--white);font-size:clamp(9px,1.2vw,12px);line-height:1.7;margin:0}
+.dsmon-save-manager-items{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2vh,16px);margin:10px auto;width:100%}
+.dsmon-save-manager-items .menu-button{opacity:1;transform:none;display:flex;flex-direction:column;align-items:center;gap:8px;
+ line-height:1.6;max-width:min(98%,640px);white-space:normal;font-size:clamp(11px,1.5vw,19px);overflow-wrap:anywhere}
+.dsmon-save-manager-items .menu-button:disabled{opacity:.45;cursor:not-allowed}
+.dsmon-save-manager-items .menu-button small{font-family:var(--font-pixel);font-size:clamp(8px,.8vw,10px);line-height:1.7;color:inherit}
+.dsmon-save-manager-card > .menu-button{opacity:1;transform:none}

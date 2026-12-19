@@ -1,0 +1,41 @@
+/* Ferramentas de desenvolvimento: reaproveita a paleta, a fonte e o botão ORIGINAL DSMON. */
+#dsmon-admin{position:fixed;inset:0;z-index:2147483600;display:none;flex-direction:column;box-sizing:border-box;overflow:hidden;background:rgba(7,7,22,.985);color:var(--white);font-family:var(--font-pixel);font-size:10px;line-height:1.7}
+#dsmon-admin.open{display:flex}
+#dsmon-admin *{box-sizing:border-box}
+#dsmon-admin header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;border-bottom:3px solid #385b86;flex-wrap:wrap}
+#dsmon-admin h2{font-size:clamp(13px,1.8vw,23px);color:var(--yellow);margin:0;text-shadow:var(--shadow-black);line-height:1.6}
+#dsmon-admin .admin-sub{font-size:9px;color:#d1dcf1;margin:4px 0}
+#dsmon-admin .admin-layout{display:grid;grid-template-columns:minmax(170px,230px) minmax(0,1fr);flex:1;min-height:0}
+#dsmon-admin nav{overflow:auto;border-right:2px solid #385b86;background:#111a31;padding:12px 8px}
+#dsmon-admin .admin-body{overflow:auto;padding:clamp(12px,2vw,25px)}
+#dsmon-admin .admin-buttons{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:16px 0}
+#dsmon-admin .menu-button{opacity:1!important;transform:none!important;font-family:var(--font-pixel);font-size:clamp(8px,1vw,11px);padding:8px 4px;max-width:100%;line-height:1.55;white-space:normal}
+#dsmon-admin nav .menu-button{display:block;width:100%;text-align:left;margin:3px 0;padding:8px}
+#dsmon-admin .menu-button:hover,#dsmon-admin .menu-button:focus-visible{color:var(--yellow)!important;filter:drop-shadow(0 0 6px #ffdb5270);outline:1px dotted var(--yellow)}
+#dsmon-admin .menu-button.active{color:var(--yellow)!important}
+#dsmon-admin .menu-button:disabled{cursor:not-allowed;opacity:.45!important}
+#dsmon-admin h3{font-size:clamp(11px,1.3vw,16px);line-height:1.7;color:var(--yellow);margin:4px 0 15px}
+#dsmon-admin h4{font-size:10px;color:#8ee8ff;margin:18px 0 8px}
+#dsmon-admin p,#dsmon-admin label,#dsmon-admin output,#dsmon-admin small{line-height:1.9}
+#dsmon-admin .admin-panel{background:linear-gradient(140deg,#101d3a,#1b315a);border:3px solid #5680ac;box-shadow:inset 0 0 0 2px #152d52;padding:14px;margin-bottom:13px;min-width:0}
+#dsmon-admin .admin-fields{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}
+#dsmon-admin label{display:flex;flex-direction:column;gap:4px;flex:1 1 175px;max-width:100%;font-size:9px;color:#fef9ed}
+#dsmon-admin input:not([type=checkbox]),#dsmon-admin select,#dsmon-admin textarea{display:block;background:#0a1021;border:2px solid #5680ac;border-radius:0;color:white;padding:11px 7px;font:10px/1.6 var(--font-pixel);width:100%;min-width:0}
+#dsmon-admin input:focus-visible,#dsmon-admin select:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+#dsmon-admin input[type=checkbox]{accent-color:var(--yellow);width:19px;height:19px}
+#dsmon-admin label.admin-check{flex-direction:row;align-items:center;flex:1 1 100%;max-width:100%}
+#dsmon-admin .admin-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+#dsmon-admin .admin-stat{padding:12px;border:2px solid #4a719e;background:#090f25;min-width:0;overflow-wrap:anywhere}
+#dsmon-admin .admin-stat strong{display:block;color:#ffda42;margin-top:5px}
+#dsmon-admin .admin-note{font-size:9px;color:#bcd0e5;overflow-wrap:anywhere}
+#dsmon-admin .admin-warning{color:#ffae9a}
+#dsmon-admin footer{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 18px;background:#101a34;border-top:2px solid #385b86}
+#dsmon-admin #admin-notice{color:#ffda42;min-height:22px;overflow-wrap:anywhere;flex:1}
+#dsmon-admin .admin-modal{position:absolute;inset:0;background:rgba(0,0,0,.91);display:flex;align-items:center;justify-content:center;padding:24px;z-index:4}
+#dsmon-admin .admin-modal.hidden{display:none}
+#dsmon-admin .admin-modal .admin-panel{width:min(660px,95vw);max-height:90vh;overflow:auto;text-align:center}
+#dsmon-admin .admin-modal .admin-buttons{justify-content:center}
+#dsmon-admin .admin-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+#dsmon-admin .admin-logs{font:10px/1.7 monospace;white-space:pre-wrap;word-break:break-word;max-height:45vh;overflow:auto;background:#090f25;border:2px solid #385b86;padding:9px}
+@media(max-width:680px){#dsmon-admin .admin-layout{grid-template-columns:130px minmax(0,1fr)}#dsmon-admin nav .menu-button{font-size:7px}#dsmon-admin header{padding:6px 12px}#dsmon-admin footer{padding:6px}#dsmon-admin .admin-panel{padding:9px}#dsmon-admin .admin-body{padding:8px}}
+@media(max-height:470px){#dsmon-admin header{padding:6px 12px}#dsmon-admin .admin-body{padding:9px}#dsmon-admin h3{margin:0 0 5px}#dsmon-admin footer{padding:4px 10px}}

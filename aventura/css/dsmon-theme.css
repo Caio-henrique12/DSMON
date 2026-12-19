@@ -1,0 +1,61 @@
+/* Identidade visual do DSMON original — abertura, menus e HUD */
+:root { --ds-yellow:#ffd800;--ds-white:#fff9e8;--ds-cyan:#8ee8ff;--ds-ink:#070716;--box-border:#6682a1;--box-bg:#101e38;--box-text:#fff9e8;--accent:#ffd800; }
+.front-screen { position:fixed;inset:0;z-index:1000;background:#070716;color:var(--ds-white);font-family:'Press Start 2P',monospace;overflow:auto;isolation:isolate; }
+.front-screen.hidden { display:none!important; }
+.front-bg {position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;}
+.front-shade {position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,7,20,.15),rgba(5,5,21,.45));pointer-events:none;z-index:-2;}
+.front-vignette {position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 26%,rgba(1,1,10,.66) 100%);pointer-events:none;z-index:-1;}
+.front-press {height:100%;min-height:450px;display:grid;place-items:center;cursor:pointer;}
+.front-press-box {width:min(760px,90vw);padding:24px 18px;text-align:center;line-height:1.8;font-size:clamp(11px,2vw,23px);background:rgba(145,226,255,.34);border:4px solid rgba(255,255,255,.5);box-shadow:0 5px 0 #0005,inset 0 -4px 0 #0003,0 0 28px #96ecff55;text-shadow:3px 3px 0 #000,-2px -2px 0 #000;animation:frontBlink 1.6s ease-in-out infinite;}
+@keyframes frontBlink { 50%{opacity:.6;} }
+.front-main {height:100%;min-height:540px;padding:30px 24px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;}
+.front-brand {display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;animation:frontPop .8s ease-out both;}
+.front-brand img {width:clamp(140px,24vh,245px);max-width:60vw;filter:drop-shadow(0 10px 0 #0005) drop-shadow(0 0 16px #56baff88);animation:frontFloat 3.5s ease-in-out infinite;}
+.front-brand p {font-size:clamp(9px,1vw,13px);text-shadow:3px 3px 0 #000;line-height:1.7;}
+.front-main-actions {display:flex;align-items:center;flex-direction:column;gap:12px;}
+.front-menu-button {font:inherit;font-size:clamp(14px,2.2vw,25px);border:0;background:transparent;color:var(--ds-white);cursor:pointer;line-height:1.4;position:relative;padding:6px 14px;text-shadow:3px 3px #000,-1px -1px #000;transition:transform .14s,filter .14s;}
+.front-menu-button.selected,.front-menu-button:hover,.front-menu-button:focus-visible {color:var(--ds-yellow);transform:scale(1.08);filter:drop-shadow(0 0 8px #ffe92a77);outline:none;}
+.front-menu-button.selected::before {content:'▶';font-size:.7em;position:absolute;right:calc(100% + 5px);top:10px;}
+.front-footer {position:absolute;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:16px;font-size:clamp(7px,.75vw,10px);line-height:1.8;text-shadow:2px 2px #000;}
+@keyframes frontPop {from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes frontFloat {50%{transform:translateY(-7px)}}
+.front-panel {position:relative;display:grid;place-items:center;min-height:100%;padding:24px 16px;}
+.front-panel-card {width:min(780px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:linear-gradient(155deg,rgba(17,32,67,.95),rgba(9,11,35,.97));border:4px solid #62a5ca;border-radius:10px;box-shadow:inset 0 0 0 3px #244e7e,0 16px 70px #000c,0 0 34px #58adff44;padding:clamp(18px,3vw,34px);text-align:center;}
+.front-panel-logo {display:block;width:90px;height:90px;object-fit:contain;margin:-18px auto -8px;}
+.front-panel-kicker {font-size:8px;color:#8ee8ff;letter-spacing:1px;margin-bottom:16px;line-height:1.8;}
+.front-panel h2 {font-size:clamp(13px,1.8vw,20px);color:#ffd800;line-height:1.5;margin-bottom:12px;text-shadow:2px 2px #000;}
+.front-panel-subtitle {font-size:clamp(8px,.9vw,11px);color:#e3ecff;line-height:2;margin-bottom:20px;}
+.front-panel-body {display:flex;flex-direction:column;gap:12px;}
+.front-save-row {background:#0a1934;border:2px solid #355f91;border-radius:6px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;}
+.front-slot-label {display:flex;flex-direction:column;gap:9px;}
+.front-slot-label b {font-size:11px;color:#fff9e8;}
+.front-slot-label small {font-size:8px;color:#8ee8ff;}
+.front-slot-actions {display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;}
+.front-panel-button {cursor:pointer;border:2px solid #c59932;border-radius:4px;background:linear-gradient(#fff0a0,#ffc32b);box-shadow:inset 0 2px #fff9c3,0 3px #0008;color:#292032;font:inherit;font-size:clamp(8px,.8vw,11px);line-height:1.7;padding:10px 12px;transition:transform .1s,filter .1s;}
+.front-panel-button.secondary,.front-panel-button.front-back {border-color:#648abe;background:linear-gradient(#243e70,#13264c);box-shadow:inset 0 2px #719acf44,0 3px #0008;color:#fff9e8;}
+.front-panel-button:hover,.front-panel-button.selected,.front-panel-button:focus-visible {transform:translateY(-2px);filter:brightness(1.15) drop-shadow(0 0 4px #ffd80066);outline:2px solid #8ee8ff;outline-offset:2px;}
+.front-panel-button.front-back {margin-top:20px;}
+.front-options {display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.front-extras,.front-copy,.front-small {font-size:10px;line-height:2.4;color:#e6eefe;text-align:left;}
+.front-extras {display:grid;gap:12px;}.front-small {font-size:8px;margin-top:16px;}
+@media(max-width:600px) { .front-main{min-height:500px;gap:10px}.front-footer{justify-content:center;text-align:center;flex-wrap:wrap}.front-save-row{flex-direction:column;align-items:stretch}.front-slot-label{text-align:center}.front-slot-actions{justify-content:center}.front-panel-logo{width:65px;height:65px}.front-panel-card{padding:18px 14px;} }
+/* Interface interna: cores do DSMON, mantendo funcionalidade e tamanho dos controles */
+#screen {border:5px solid #345e91;border-radius:8px;box-shadow:0 0 0 3px #08122a,0 0 36px #338fff55,0 18px 55px #000a;background:#0a1029;}
+.gba-box,.info-box {background:linear-gradient(155deg,#122449,#0e1731);border:3px solid #618abd;box-shadow:inset 0 0 0 2px #1f4370,0 4px 0 #030819;color:#fff9e8;}
+#dialog {border-color:#74add5;border-radius:7px;}
+#dialog-text {color:#fff9e8;text-shadow:1px 2px #050a19;}
+#dialog-arrow {color:#ffd800;}
+.info-box {background:linear-gradient(135deg,#172d51,#0d1b38);border-color:#75a5cb;}
+.ib-lv {color:#9ddaff;}
+.menu {background:linear-gradient(150deg,#1a335f,#101d3c);color:#fff9e8;border-color:#82acd9;}
+.mi.sel {background:#34578a;color:#ffe463;}
+.full-screen {background:linear-gradient(160deg,rgba(9,17,38,.98),rgba(10,25,55,.98));color:#fff9e8;}
+.fs-title {color:#ffd800!important;text-shadow:2px 2px #060716;}
+.starter-card {background:linear-gradient(#1b3157,#101d3d);border-color:#466e9f;box-shadow:0 6px 0 #071229;}
+.starter-card.sel {background:linear-gradient(#263f77,#1c2857);border-color:#ffe163;box-shadow:0 0 18px #ffd80077;}
+.bag-row.sel {background:#385c91;}
+.bag-desc {background:#101d3a;color:#e2f0ff;border:1px solid #5076a8;}
+.modal-btns button:not(.menu-button) {background:#ffc83e;border-color:#a97d27;color:#121a35;}
+.money-chip {color:#ffd800;}
+#hint {color:#ecf5ff;background:#0d1b3cbb;border-color:#639ed4;font-size:8px;}
+@media(max-width:700px){#hint{display:none}}

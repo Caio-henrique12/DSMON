@@ -1,0 +1,13 @@
+/* Apenas elementos novos: todas as classes existentes do DSMON ficam intactas. */
+.dsmon-map-overlay{position:fixed;inset:0;z-index:190;display:flex;flex-direction:column;background:#071122;color:#f2f4ff;font-family:'Press Start 2P',monospace}
+.dsmon-map-overlay.hidden,.world-battle-return.hidden{display:none!important}
+.dsmon-map-bar{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 15px;min-height:62px;background:#101d39;border-bottom:3px solid #d9aa49;font-size:clamp(8px,1.2vw,12px)}
+.dsmon-map-bar>div{display:flex;gap:10px}.dsmon-map-bar .dsmon-btn{font-size:clamp(7px,1vw,10px);padding:10px 12px;white-space:nowrap}
+.dsmon-map-overlay iframe{flex:1;width:100%;min-height:0;border:0;background:#090d1a;display:block}
+.dsmon-map-help{text-align:center;padding:9px;background:#0e1c3b;border-top:2px solid #3a6099;font-size:clamp(6px,.8vw,9px);line-height:1.8}
+.dsmon-nav-row #btn-explore{white-space:normal}
+@media(max-width:680px){.dsmon-map-bar{flex-wrap:wrap;justify-content:center}.dsmon-map-help{font-size:6px}.dsmon-nav-row{flex-wrap:wrap}}
+
+/* A exploração ocupa toda a janela, sem barras de cabeçalho ou rodapé. */
+.dsmon-map-overlay{padding:0;}
+.dsmon-map-overlay iframe{width:100%;height:100%;flex:1;}

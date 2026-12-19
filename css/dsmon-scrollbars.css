@@ -1,0 +1,80 @@
+/* DSMON | único tema de rolagem para menu principal, iframe e overlays.
+   Variáveis vêm diretamente de original-main-menu-shared.css / style.css.
+   Rolagem NATIVA — teclado, roda, touchpad e toque continuam funcionando. */
+:root {
+ --ds-scroll-track:rgba(7,7,22,.84);
+ --ds-scroll-thumb:rgba(142,232,255,.60); /* var(--cyan), transparente */
+ --ds-scroll-hover:var(--yellow);           /* MESMO amarelo do menu inicial */
+}
+html,body { overscroll-behavior:none; }
+/* Firefox e navegadores com as propriedades padronizadas. */
+:where(*, *::before, *::after) {
+ scrollbar-width:thin;
+ scrollbar-color:var(--ds-scroll-thumb) var(--ds-scroll-track);
+}
+/* Chrome, Edge, Safari; as declarações padronizadas acima prevalecem onde suportadas. */
+*::-webkit-scrollbar {width:9px;height:9px;}
+*::-webkit-scrollbar-track {background:var(--ds-scroll-track);border:1px solid rgba(142,232,255,.17);}
+*::-webkit-scrollbar-thumb {
+ background:var(--ds-scroll-thumb);border:2px solid var(--ds-scroll-track);
+ border-radius:6px;min-height:32px;
+}
+*::-webkit-scrollbar-thumb:hover,*::-webkit-scrollbar-thumb:active {background:var(--ds-scroll-hover);}
+*::-webkit-scrollbar-corner {background:var(--ds-scroll-track);}
+/* Cada overlay é a moldura fixa; seu painel é a única área que rola. */
+#character-creator, .dsmon-save-manager, .panel, .dsmon-popup,
+#world-switch-overlay, .dsmon-world-switch {
+ overflow:hidden;
+}
+#character-creator .character-shell, .dsmon-save-manager-card, .panel-card,
+.dsmon-popup-card, .dsmon-world-switch-card {
+ overflow-x:hidden;
+ overflow-y:auto;
+ overscroll-behavior:contain;
+}
+/* Evita que um menu de seleção role a página do jogo ao chegar ao fim. */
+#character-options, #character-creator .character-gallery, .dsmon-save-manager-items,
+#menu-layer .main-menu, .dsmon-original-menu-surface .main-menu {overflow:visible;}
+#character-creator, .dsmon-save-manager {touch-action:pan-y;}
+/* Painéis centrais sem rolagem simultânea externa e interna. */
+#dsmonGame .dsmon-step {overscroll-behavior:contain;}
+#screen-battle {scrollbar-width:thin!important; scrollbar-color:var(--ds-scroll-thumb) var(--ds-scroll-track)!important;}
+#dsmonGame.dsmon-world-screen {scrollbar-width:thin!important; scrollbar-color:var(--ds-scroll-thumb) var(--ds-scroll-track)!important;}
+#dsmonGame.dsmon-world-screen::-webkit-scrollbar,
+#screen-battle::-webkit-scrollbar {display:block!important;width:9px!important;height:9px!important;}
+#dsmonGame.dsmon-world-screen::-webkit-scrollbar-thumb,
+#screen-battle::-webkit-scrollbar-thumb {background:var(--ds-scroll-thumb);}
+/* Um único rolador para os painéis de salva/carrega e pausa no iframe. */
+#menu-layer .dsmon-original-menu-surface {overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;}
+#menu-layer .dsmon-tutorial-choices {overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;}
+/* Não retirar indicadores necessários para acessibilidade. */
+@media(prefers-reduced-motion:reduce){
+ :where(*, *::before, *::after){scroll-behavior:auto!important;}
+}
+/* Múltiplas regras antigas de batalha definiam um thumb ciano separado.
+   Escopos específicos garantem o mesmo tema em todos os painéis reais. */
+.panel-card, .dsmon-popup-card, .dsmon-save-manager-card,
+.dsmon-world-switch-card, .capture-result-card,
+#character-creator .character-shell,
+#menu-layer .dsmon-original-menu-surface,
+#menu-layer .dsmon-tutorial-choices,
+.front-screen, .front-panel-card,
+#dsmon-quiz, #dialog {
+ scrollbar-width:thin!important;
+ scrollbar-color:var(--ds-scroll-thumb) var(--ds-scroll-track)!important;
+}
+/* O front-screen com painel já tem um scroll no cartão; mantém apenas um dono. */
+.front-screen:has(.front-panel-card:not(.hidden)) {
+ overflow:hidden;
+}
+/* Respeita a rolagem do menu principal quando não há cartão. */
+.front-screen:not(:has(.front-panel-card:not(.hidden))) {overflow-y:auto;overflow-x:hidden;}
+/* Na batalha o único rolador é #screen-battle; na seleção/arena, o
+   contêiner externo permanece responsável por acomodar telas menores. */
+#dsmonGame.dsmon-world-screen:has(#screen-battle.active) {
+ overflow:hidden!important;
+}
+#dsmonGame.dsmon-world-screen:has(#screen-battle.active) #screen-battle {
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+}

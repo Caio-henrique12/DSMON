@@ -1,0 +1,122 @@
+/* Pausa & tutorial — identidade DSMON, sem menus de formulário. */
+#hint{display:none!important}
+#screen{border-width:2px!important;border-color:#385b86!important;border-radius:6px!important;}
+#dialog{left:10px;right:10px;bottom:9px;height:auto;min-height:70px;max-height:32%;
+ padding:11px 14px 17px;background:linear-gradient(135deg,#101d3a,#1b315a);border:3px solid #5680ac;
+ border-radius:8px;box-shadow:inset 0 0 0 2px #152d52,0 6px 16px #000a;color:#faf7ff;overflow-y:auto}
+#dialog-text{font-size:clamp(10px,1.55vw,13px);line-height:1.75;white-space:pre-wrap;overflow-wrap:break-word}
+#dialog-arrow{color:#ffda42}
+/* A tela escurece; as opções NÃO têm estilo próprio: são as .menu-button originais. */
+#menu-layer .dsmon-original-menu-surface {
+  position:absolute!important;inset:0!important;z-index:80!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  align-items:center!important;gap:clamp(12px,2vh,22px)!important;
+  width:100%!important;height:100%!important;min-width:0!important;
+  margin:0!important;padding:clamp(14px,2vw,26px)!important;
+  border:none!important;border-radius:0!important;box-shadow:none!important;
+  background:rgba(7,7,22,.91)!important;color:var(--white)!important;
+  overflow:auto!important;box-sizing:border-box!important;
+  font-family:var(--font-pixel)!important;text-align:center;
+}
+#menu-layer .dsmon-original-menu-surface .main-menu {
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;flex-wrap:nowrap!important;
+  width:100%!important;gap:clamp(7px,1.4vh,15px)!important;
+}
+#menu-layer .dsmon-original-menu-surface .menu-button {
+  /* mesmo componente; somente tamanho vertical do menu completo de 9 opções */
+  white-space:normal;max-width:95%; flex-shrink:0;
+}
+#menu-layer .dsmon-original-menu-surface .menu-button:disabled{opacity:.45!important;cursor:not-allowed}
+.dsmon-pause-head {font-family:var(--font-pixel);color:var(--yellow);font-size:clamp(12px,1.7vw,19px);line-height:1.65;text-align:center;margin:0}
+.dsmon-pause-sub {font-family:var(--font-pixel);color:var(--white);font-size:clamp(8px,1.05vw,11px);line-height:1.8;text-align:center;margin:0;max-width:94%;overflow-wrap:anywhere}
+/* DSMON TCC — PAUSA COMPACTA (somente a lista principal).
+   Mantém os componentes, cores, fonte, ordem e controles originais.
+   O stage redimensiona no mobile: os tamanhos são definidos em CSS dentro dele. */
+#menu-layer .dsmon-original-menu-surface.dsmon-pause-choices {
+  justify-content:center!important;
+  gap:clamp(5px,1vh,10px)!important;
+  padding:clamp(9px,1.4vw,17px)!important;
+}
+#menu-layer .dsmon-pause-choices .dsmon-pause-head {
+  font-size:clamp(12px,1.25vw,16px)!important;
+  line-height:1.45!important;
+}
+#menu-layer .dsmon-pause-choices .dsmon-pause-sub {
+  font-size:clamp(8px,.85vw,10px)!important;
+  line-height:1.55!important;
+}
+#menu-layer .dsmon-pause-choices .main-menu {
+  gap:clamp(3px,.7vh,7px)!important;
+  width:100%!important;
+}
+#menu-layer .dsmon-pause-choices .menu-button {
+  font-size:clamp(11px,1.1vw,14px)!important;
+  line-height:1.45!important;
+  padding:3px 8px!important;
+  max-width:calc(100% - 42px)!important;
+  min-height:23px;
+  overflow-wrap:anywhere;
+}
+/* O jogo é reduzido à largura do celular por transform: scale(...).
+   Fonte interna um pouco maior para manter a leitura após essa redução. */
+@media(max-width:600px) {
+  #menu-layer .dsmon-original-menu-surface.dsmon-pause-choices {
+    gap:6px!important;
+    padding:9px!important;
+  }
+  #menu-layer .dsmon-pause-choices .dsmon-pause-head{font-size:17px!important;}
+  #menu-layer .dsmon-pause-choices .dsmon-pause-sub{font-size:11px!important;}
+  #menu-layer .dsmon-pause-choices .main-menu{gap:2px!important;}
+  #menu-layer .dsmon-pause-choices .menu-button{
+    font-size:17px!important;
+    min-height:24px;
+    padding:2px 5px!important;
+  }
+}
+@media(max-height:430px) {
+  #menu-layer .dsmon-original-menu-surface.dsmon-pause-choices {
+    justify-content:flex-start!important;
+    gap:4px!important;
+  }
+  #menu-layer .dsmon-pause-choices .main-menu{gap:2px!important;}
+}
+
+#menu-layer .dsmon-tutorial-choices {
+  position:absolute;inset:0;z-index:90;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:clamp(14px,3vh,26px);
+  padding:20px;background:rgba(7,7,22,.94);overflow:auto;text-align:center;
+}
+.dsmon-tutorial-card{width:min(95%,620px);display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,20px);padding:12px;color:var(--white);font-family:var(--font-pixel)}
+.dsmon-tutorial-card h2{font-family:var(--font-pixel);font-size:clamp(12px,2vw,22px);line-height:1.65;color:var(--yellow);margin:0}
+.dsmon-tutorial-card p{font-family:var(--font-pixel);font-size:clamp(9px,1.3vw,12px);line-height:1.8;margin:0;color:var(--white)}
+.dsmon-tutorial-card .menu-button{opacity:1;transform:none;margin:12px auto 0;white-space:normal}
+@media(max-height:520px){
+ #menu-layer .dsmon-original-menu-surface{justify-content:flex-start!important;gap:8px!important}
+ #menu-layer .dsmon-original-menu-surface .main-menu{gap:5px!important}
+ #menu-layer .dsmon-tutorial-choices{justify-content:flex-start}
+}
+
+/* Reaplica a regra ORIGINAL de entrada no equivalente interno da tela principal.
+   A única diferença é o contêiner; as propriedades animadas vêm da classe original. */
+#menu-layer .dsmon-original-menu-surface .menu-button{opacity:1;transform:translateY(0)}
+#menu-layer .dsmon-original-menu-surface .menu-button:nth-child(1){transition-delay:280ms}
+
+/* COPIAR, FECHAR, CARREGAR e CANCELAR: os mesmos .menu-button originais. */
+#menu-layer .save-modal .modal-btns {justify-content:center;flex-wrap:wrap;gap:clamp(14px,3vw,30px)}
+#menu-layer .save-modal .modal-btns .menu-button {opacity:1;transform:translateY(0);box-shadow:none}
+#menu-layer .save-modal {background:rgba(7,7,22,.96);font-family:var(--font-pixel)}
+
+/* Configuração sonora: fontes/botões/cores são os componentes originais do DSMON. */
+#menu-layer .dsmon-audio-pause-settings{gap:clamp(8px,1.7vh,16px)!important;}
+.dsmon-audio-pause-fields{width:min(92%,480px);display:flex;flex-direction:column;gap:clamp(8px,1.2vh,13px);}
+.dsmon-audio-pause-row{display:grid;grid-template-columns:minmax(90px,1fr) minmax(80px,2fr) 50px;
+  align-items:center;gap:10px;color:var(--white);font-family:var(--font-pixel);font-size:clamp(7px,1.1vw,10px);
+  text-align:left;line-height:1.6;}
+.dsmon-audio-pause-row output{text-align:right;color:var(--yellow)}
+.dsmon-audio-pause-row input{width:100%;min-width:0;cursor:pointer;accent-color:var(--yellow);}
+.dsmon-audio-pause-row input:focus-visible{outline:2px solid var(--yellow);outline-offset:4px;}
+.dsmon-audio-pause-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(12px,3vw,26px);align-items:center;}
+#menu-layer .dsmon-audio-pause-button{opacity:1;transform:none;font-size:clamp(9px,1.5vw,14px);}
+#menu-layer .dsmon-audio-pause-button:hover,#menu-layer .dsmon-audio-pause-button:focus-visible{color:var(--yellow)!important;}
+@media(max-width:560px){.dsmon-audio-pause-row{grid-template-columns:1fr 1.3fr 44px;gap:6px;font-size:7px;}}

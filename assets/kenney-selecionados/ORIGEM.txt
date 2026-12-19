@@ -1,0 +1,3 @@
+Kenney Tiny Town (1.1). Origem: https://kenney.nl/assets/tiny-town
+Licença: CC0. Apenas os objetos 0002 (flores isoladas), 0029, 0083, 0106 e 0107 foram selecionados.
+Outros packs fornecidos foram auditados, mas não importados por incompatibilidade de estilo/animação.

@@ -1,0 +1,11 @@
+/* Aviso de região: pixel art responsivo, não rouba comandos. */
+#region-notice{position:absolute;top:4.5%;left:50%;width:max-content;max-width:min(84%,600px);box-sizing:border-box;z-index:24;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 25px 10px;transform:translate(-50%,-25px) scale(.96);opacity:0;visibility:hidden;background:linear-gradient(180deg,rgba(6,20,39,.95),rgba(7,28,45,.89));border:2px solid rgba(112,186,201,.76);border-radius:6px;box-shadow:0 5px 0 #061322aa,0 12px 25px #0008;transition:opacity .35s ease,transform .35s ease,visibility .35s ease;text-align:center;font-family:'Press Start 2P',monospace}
+#region-notice.visible{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.region-kicker{font-size:clamp(7px,.9vw,13px);line-height:1.8;color:#ffe68a;text-shadow:1px 1px 0 #20243a;letter-spacing:.04em}
+.region-kicker:empty{display:none}
+.region-name{font-size:clamp(8px,1.4vw,20px);line-height:1.6;color:#f3fdff;text-shadow:2px 2px 0 #15243b;overflow-wrap:anywhere}
+.region-pixels{font-size:clamp(8px,1vw,12px);line-height:1;color:#81dfe4;letter-spacing:5px}
+#region-notice.first-visit{border-color:#edc966;box-shadow:0 4px 0 #65512e,0 0 25px #ffe37a40}
+#region-notice.first-visit .region-name{color:#ffecaa}
+@media(max-width:600px){#region-notice{top:6%;max-width:86%;padding:9px 11px;gap:4px}}
+@media(prefers-reduced-motion:reduce){#region-notice{transition:none}}

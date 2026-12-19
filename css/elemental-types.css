@@ -1,0 +1,43 @@
+/* Guia e indicadores: independente dos layouts de luta e dos saves. */
+.elemental-guide-toggle{background:#16202b;color:#ffe49a;border:1px solid #d6aa51;border-radius:8px;padding:8px 12px;font-weight:800;letter-spacing:.02em;cursor:pointer;touch-action:manipulation;z-index:20}
+.elemental-guide-toggle:focus-visible,.elemental-guide-close:focus-visible{outline:3px solid #8ed9ee;outline-offset:2px}
+.elemental-guide[hidden]{display:none!important}
+.elemental-guide{position:absolute;z-index:200;right:12px;top:54px;width:min(640px,calc(100% - 24px));max-height:min(72vh,590px);overflow-y:auto;overscroll-behavior:contain;border:2px solid #d5ad61;border-radius:14px;box-shadow:0 15px 50px #000c;background:#111b29f7;color:#f4f4f8;padding:14px;font:600 12px/1.55 system-ui,Arial,sans-serif}
+.elemental-guide-top{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.elemental-guide-top strong{font-size:14px;color:#ffe39a}
+.elemental-guide-close{background:#3b2630;border:1px solid #ae8b77;color:white;padding:6px 11px;border-radius:7px;cursor:pointer}
+.elemental-intro,.elemental-note{font-size:11px;margin:8px 0;color:#dde8f5}
+.elemental-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.elemental-chart{border-collapse:separate;border-spacing:3px;min-width:420px;width:100%;font-size:11px;text-align:center}
+.elemental-chart td,.elemental-chart th{padding:7px 5px;border-radius:5px;border:1px solid #ffffff1b}
+.elemental-chart th{background:#2d354d;color:#fff3c3;text-align:center}
+.elemental-chart th span{display:block;font-size:9px}
+.elemental-chart td.strong{color:#bbf9ca;background:#184d34}
+.elemental-chart td.weak{color:#ffbaba;background:#532731}
+.elemental-chart td.neutral{color:#c4d0dd;background:#253344}
+.elemental-legend{font-size:11px;margin:9px 0 3px}
+.elemental-legend strong:first-child{color:#a2e9ac}
+.elemental-legend strong:nth-child(2){color:#ffb2bd}
+.dsmon-type-badge{display:inline-flex;align-items:center;gap:4px;border:1px solid currentColor;border-radius:15px;padding:2px 7px;font:800 10px/1.3 system-ui,sans-serif;white-space:nowrap;vertical-align:middle}
+.dsmon-type-fire{color:#ffac74}.dsmon-type-ghost{color:#c9a9ff}.dsmon-type-flying{color:#b5e5ff}.dsmon-type-dragon{color:#c0bcff}.dsmon-type-crystal{color:#a6f9ef}
+.dsmon-skill-eff{display:inline-block;white-space:nowrap;font:800 10px/1.1 system-ui,sans-serif}
+.dsmon-skill-eff.strong{color:#76eb98}.dsmon-skill-eff.weak{color:#ff9a9d}.dsmon-skill-eff.neutral{color:#ddd}
+#dsmonGame #screen-battle .elemental-guide-toggle{position:absolute;right:12px;top:98px;font-size:11px}
+#dsmonGame #screen-battle .elemental-guide{top:136px}
+#dsmonGame #screen-battle .elemental-fx{position:absolute;z-index:11;top:31%;left:50%;transform:translateX(-50%);font:900 clamp(13px,2.3vw,22px)/1.3 system-ui,sans-serif;text-align:center;text-shadow:0 2px 5px #000,0 0 9px #000;background:#12222cdd;border-radius:12px;padding:7px 13px;pointer-events:none;opacity:0;max-width:90%;white-space:normal}
+#dsmonGame #screen-battle .elemental-fx.show{animation:elemental-pop 1.2s ease-out forwards}
+#dsmonGame #screen-battle .elemental-fx.strong{color:#a2ffb8;box-shadow:0 0 25px #47f49e77}
+#dsmonGame #screen-battle .elemental-fx.weak{color:#ffb6c0;box-shadow:0 0 16px #e3787870}
+@keyframes elemental-pop{0%{opacity:0;transform:translate(-50%,12px) scale(.75)}18%{opacity:1;transform:translate(-50%,0) scale(1.09)}70%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-6px) scale(1)}}
+@media(max-width:700px){#dsmonGame #screen-battle .elemental-guide-toggle{top:70px;right:8px;font-size:10px;padding:5px 7px}#dsmonGame #screen-battle .elemental-guide{top:98px}.elemental-guide{padding:9px}.elemental-chart{min-width:400px}}
+
+.elemental-global-backdrop[hidden]{display:none!important}
+.elemental-global-backdrop{position:fixed;z-index:99999;inset:0;display:flex;align-items:center;justify-content:center;padding:10px;background:#030912bf}
+.elemental-global-card{position:relative;top:auto;right:auto;max-height:85vh;width:min(650px,95vw)}
+
+/* The button sits below the fighter HUD, never inside its status/party indicators. */
+#dsmonGame #screen-battle .elemental-guide-toggle{top:clamp(143px,17vh,180px);right:12px}
+#dsmonGame #screen-battle .elemental-guide{top:calc(clamp(143px,17vh,180px) + 39px)}
+@media(max-width:700px){#dsmonGame #screen-battle .elemental-guide-toggle{top:133px;right:8px}#dsmonGame #screen-battle .elemental-guide{top:164px}}
+
+@media(max-width:380px){.elemental-guide{left:6px;right:6px;width:calc(100% - 12px);padding:8px}}

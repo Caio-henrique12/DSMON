@@ -1,0 +1,124 @@
+/* COMPONENTES EXATOS extraídos do CSS de abertura, carregados por AMBAS as interfaces.
+   Fonte, amarelo, sombra, estados e animações são definidos no menu inicial original. */
+:root {
+  --font-pixel: "Press Start 2P", "Trebuchet MS", Verdana, sans-serif;
+
+  --white: #fff9e8;
+  --yellow: #ffd800;
+  --orange: #ff9f1c;
+  --cyan: #8ee8ff;
+  --dark: #070716;
+
+  --shadow-black:
+    -3px -3px 0 #000,
+    0px -3px 0 #000,
+    3px -3px 0 #000,
+    -3px 0px 0 #000,
+    3px 0px 0 #000,
+    -3px 3px 0 #000,
+    0px 3px 0 #000,
+    3px 3px 0 #000;
+}
+
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.7vh, 18px);
+}
+
+.menu-button {
+  position: relative;
+  width: fit-content;
+  min-width: 0;
+  max-width: max-content;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  font-size: clamp(13px, 2.2vw, 26px);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: var(--shadow-black);
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition:
+    opacity 560ms ease,
+    transform 560ms cubic-bezier(0.18, 0.9, 0.24, 1.18),
+    filter 160ms ease;
+}
+
+.menu-screen.menu-visible .menu-button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(1) {
+  transition-delay: 280ms;
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(2) {
+  transition-delay: 430ms;
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(3) {
+  transition-delay: 580ms;
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(4) {
+  transition-delay: 730ms;
+}
+
+.menu-button:hover {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+}
+
+
+.menu-button.selected,
+.menu-button.is-selected,
+.main-menu .menu-button.selected,
+.main-menu .menu-button.is-selected {
+  color: var(--yellow) !important;
+  transform: scale(1.04) !important;
+  filter: drop-shadow(0 0 10px rgba(255, 226, 59, 0.52)) !important;
+  outline: none;
+}
+
+.menu-button:not(.selected):not(.is-selected) {
+  color: var(--white) !important;
+}
+
+.menu-button:focus-visible {
+  outline: none;
+}
+
+.menu-button.selected::before,
+.menu-button.is-selected::before {
+  content: "▶";
+  position: absolute;
+  left: -42px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.72em;
+  color: var(--yellow);
+  text-shadow: var(--shadow-black);
+  animation: arrowPulse 0.75s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes arrowPulse {
+  from {
+    transform: translate(-5px, -50%);
+  }
+
+  to {
+    transform: translate(2px, -50%);
+  }
+}
+
+/* Pequenas telas — seta reproduz o mesmo deslocamento do CSS original. */
+@media(max-width:600px){.menu-button.selected::before,.menu-button.is-selected::before{left:-24px}}
+/* A fonte do botão inicial originalmente é herdada de body. No iframe, aplica-se
+   a MESMA variável da tela inicial, sem fallback genérico do navegador. */
+button.menu-button{font-family:var(--font-pixel)}

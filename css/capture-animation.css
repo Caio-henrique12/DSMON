@@ -1,0 +1,106 @@
+/* Efeitos exclusivos da captura: independentes do HUD e do menu original. */
+#screen-battle .dsmon-fighters {isolation:isolate;}
+#screen-battle .dsmon-capture-stage {
+  position:absolute !important;inset:0 !important;z-index:9;pointer-events:none;
+  width:100% !important;height:100% !important;overflow:visible;
+  display:block;visibility:hidden;
+}
+#screen-battle .dsmon-capture-stage.active {visibility:visible;}
+.dsmon-capture-trainer {
+  position:absolute;z-index:4;width:25px;height:32px;pointer-events:none;
+  background:url('../aventura/assets/characters/player.png') -25px -32px/100px 128px no-repeat;
+  image-rendering:pixelated;opacity:0;transform-origin:bottom center;
+}
+.dsmon-capture-trainer.throwing {animation:dsmon-capture-trainer-throw .75s ease-in-out both;}
+.dsmon-capture-ball {
+  position:absolute;width:clamp(26px,3.9vw,44px);height:clamp(26px,3.9vw,44px);
+  border:3px solid #101c31;border-radius:50%;background:linear-gradient(#fa5955 0 45%,#1a2133 45% 54%,#f1f6fb 54%);
+  box-shadow:0 2px 0 #07172b,0 6px 12px #0008,0 0 0 1px #fff5 inset;
+  transform-origin:50% 50%;z-index:5;pointer-events:none;
+}
+.dsmon-capture-ball::before {
+  content:"";position:absolute;left:38%;top:38%;width:24%;height:24%;border:2px solid #20263b;
+  background:#faf9df;border-radius:50%;box-shadow:0 0 0 2px #9faabd inset;z-index:3;
+}
+.dsmon-capture-ball::after {
+  content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid transparent;opacity:0;
+}
+.dsmon-capture-ball.plus {background:linear-gradient(#407bde 0 45%,#11213d 45% 54%,#f3f6ff 54%);}
+.dsmon-capture-ball.is-secured::after {
+  border-color:#ffdc58;opacity:1;animation:dsmon-capture-ring .7s ease-out 2;
+}
+.dsmon-capture-ball.is-open::after {
+  border-color:#fff6cb;opacity:1;animation:dsmon-capture-ring .55s ease-out 1;
+}
+.dsmon-capture-ball.is-open {background:linear-gradient(#fc8782 0 35%,#fff7c7 36% 63%,#e8edf5 64%);}
+.dsmon-capture-glow {
+  position:absolute;z-index:4;pointer-events:none;width:90px;height:90px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0%,#d2fbffbd 22%,#74b6fd77 46%,transparent 74%);
+  transform:translate(-50%,-50%) scale(.1);opacity:0;
+}
+.dsmon-capture-glow.burst {animation:dsmon-capture-flash .5s ease-out both;}
+.dsmon-capture-particles {position:absolute;inset:0;pointer-events:none;z-index:7;}
+.dsmon-capture-particle {
+  position:absolute;display:block;color:#ffe56b;font-size:clamp(14px,1.8vw,25px);line-height:1;
+  text-shadow:0 0 7px #ffe06b,0 0 15px #fff;animation:dsmon-capture-star 850ms ease-out forwards;
+}
+#screen-battle #ew.dsmon-being-captured .dsmon-fighter-sprite {animation:dsmon-capture-absorb .5s ease-in forwards !important;}
+#screen-battle #ew.dsmon-captured {visibility:hidden;}
+#screen-battle #ew.dsmon-escaped .dsmon-fighter-sprite {animation:dsmon-capture-reappear .5s ease-out both !important;}
+.dsmon-capture-feedback {
+  position:fixed;left:50%;top:20%;transform:translate(-50%,-12px);z-index:42;
+  width:min(90vw,630px);max-width:100%;padding:12px 16px;border:2px solid #f7d96a;border-radius:12px;
+  background:#0c1b37ed;color:#fff5c9;box-shadow:0 10px 30px #0009;
+  font-family:'Press Start 2P',monospace;font-size:clamp(9px,1vw,13px);line-height:1.8;
+  text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;
+}
+.dsmon-capture-feedback.visible {opacity:1;transform:translate(-50%,0);}
+.dsmon-capture-result {
+  position:fixed;inset:0;z-index:9500;display:none;align-items:center;justify-content:center;
+  padding:18px;background:#050c22c9;backdrop-filter:blur(6px);box-sizing:border-box;
+}
+.dsmon-capture-result.open {display:flex;}
+.dsmon-capture-card {
+  width:min(95vw,520px);max-height:90dvh;overflow-y:auto;box-sizing:border-box;
+  border:3px solid #6286b8;border-radius:19px;text-align:center;padding:clamp(15px,3vw,32px);
+  color:#f7faff;background:linear-gradient(152deg,#1f3558,#0e1830 75%);
+  box-shadow:0 8px 0 #07132c,0 28px 70px #000b,0 0 22px #e6c75635;
+  animation:dsmon-capture-modal .35s ease-out both;
+}
+.dsmon-capture-kicker {font:9px/1.6 'Press Start 2P',monospace;color:#ffd869;letter-spacing:.03em;}
+.dsmon-capture-card h2 {font:clamp(12px,2vw,20px)/1.65 'Press Start 2P',monospace;color:#ffe075;margin:14px 0;}
+.dsmon-capture-card p {font:clamp(10px,1.1vw,13px)/1.6 system-ui,sans-serif;color:#cfddf5;margin:10px auto 18px;}
+.dsmon-capture-img-holder {
+  min-height:115px;display:flex;align-items:center;justify-content:center;position:relative;
+  background:radial-gradient(ellipse,#5eaad033,transparent 70%);margin:0 auto;
+}
+.dsmon-capture-img-holder img {height:clamp(90px,16vh,135px);width:auto;max-width:80%;object-fit:contain;filter:drop-shadow(0 8px 5px #0008);}
+.dsmon-capture-img-holder::before,.dsmon-capture-img-holder::after {
+  content:'✦';position:absolute;top:15%;left:22%;color:#ffdd6b;font-size:28px;animation:dsmon-twinkle 1s ease-in-out infinite alternate;
+}
+.dsmon-capture-img-holder::after {top:50%;left:auto;right:21%;animation-delay:.45s;font-size:19px;}
+.dsmon-capture-card .dsmon-btn {display:inline-flex !important;min-height:48px;align-items:center;justify-content:center;margin-top:10px;}
+.dsmon-capture-card .dsmon-btn:focus-visible {outline:3px solid white;outline-offset:5px;}
+@keyframes dsmon-capture-trainer-throw {
+  0%{opacity:0;transform:translateX(-10px) scale(1.8)}
+  18%{opacity:1;transform:translateX(0px) scale(1.8)}
+  48%{opacity:1;transform:translateX(6px) rotate(-8deg) scale(1.8)}
+  70%{opacity:1;transform:translateX(13px) rotate(10deg) scale(1.8)}
+  100%{opacity:0;transform:translateX(14px) rotate(0deg) scale(1.8)}
+}
+@keyframes dsmon-capture-ring {0%{transform:scale(.7);opacity:1}100%{transform:scale(2.3);opacity:0}}
+@keyframes dsmon-capture-flash {0%{transform:translate(-50%,-50%) scale(.08);opacity:0}30%{opacity:1}100%{transform:translate(-50%,-50%) scale(2);opacity:0}}
+@keyframes dsmon-capture-star {0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}15%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2)}}
+@keyframes dsmon-capture-absorb {0%{opacity:1;transform:scale(1) scaleX(var(--dsmon-facing-flip,1))}60%{filter:brightness(3) drop-shadow(0 0 15px #fff);opacity:.85}100%{opacity:0;transform:scale(.07) translateY(-40px) scaleX(var(--dsmon-facing-flip,1))}}
+@keyframes dsmon-capture-reappear {0%{opacity:0;transform:scale(.15) scaleX(var(--dsmon-facing-flip,1));filter:brightness(3)}100%{opacity:1;transform:scale(1) scaleX(var(--dsmon-facing-flip,1));filter:none}}
+@keyframes dsmon-capture-modal {from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes dsmon-twinkle {from{opacity:.5;transform:scale(.75)}to{opacity:1;transform:scale(1.35)}}
+@media(max-width:650px){
+ .dsmon-capture-feedback{top:23%;font-size:8px;padding:8px 10px}
+ .dsmon-capture-card{padding:18px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .dsmon-capture-feedback{transition:none}
+ .dsmon-capture-card{animation:none}
+ .dsmon-capture-img-holder::before,.dsmon-capture-img-holder::after{animation:none}
+}

@@ -1,0 +1,26 @@
+/* Painel pequeno no canto superior esquerdo, na mesma fonte e paleta DSMON. */
+#main-quest-hud {
+  position:absolute; left:10px; top:10px;
+  width:clamp(140px,19%,210px); max-width:calc(100% - 20px);
+  z-index:8; pointer-events:none;
+  background:linear-gradient(145deg,rgba(18,37,68,.91),rgba(11,24,45,.93));
+  border:2px solid #729dc7; border-radius:4px;
+  box-shadow:inset 0 0 0 2px #203e65,2px 3px 0 #091326a6;
+  color:#fff9e8; padding:8px 9px 9px;
+  font:7px/1.85 var(--px-font,'Press Start 2P',monospace);
+  text-shadow:1px 1px 0 #050d1a;
+  overflow-wrap:break-word; word-break:normal;
+}
+#main-quest-hud.hidden {display:none!important;}
+#main-quest-hud .mq-heading {color:#ffd800;font-size:8px;line-height:1.6;
+  border-bottom:1px solid #5c82a888;padding-bottom:5px;margin-bottom:7px;white-space:nowrap;}
+#main-quest-hud .mq-pixel {color:#8ee8ff;}
+#main-quest-hud .mq-name {color:#8ee8ff;font-size:7px;line-height:1.65;margin-bottom:6px;}
+#main-quest-hud .mq-detail {font-size:7px;line-height:1.95;}
+/* Em telas curtas, manter o HUD dentro da cena, sem obstruir diálogos e controles. */
+@media (max-width:680px), (max-height:430px) {
+  #main-quest-hud {left:6px;top:6px;padding:6px 7px;
+    width:clamp(128px,27%,178px);font-size:6px;line-height:1.75;}
+  #main-quest-hud .mq-heading {font-size:7px;margin-bottom:4px;padding-bottom:3px;}
+  #main-quest-hud .mq-name, #main-quest-hud .mq-detail {font-size:6px;line-height:1.7;}
+}

@@ -1,0 +1,18 @@
+/* Uma extensão do menu pixel original, não altera os menus existentes. */
+.dsmon-storage-screen{position:absolute;inset:0;z-index:110;background:linear-gradient(150deg,#101e38,#07132c);color:#fff9e8;border:3px solid #668db9;box-shadow:inset 0 0 0 3px #214572;font-family:'Press Start 2P',monospace;font-size:clamp(7px,.85vw,10px);padding:clamp(8px,1.7vw,18px);overflow-y:auto;outline:none;display:flex;flex-direction:column;gap:10px;}
+.dsmon-storage-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;}.dsmon-storage-heading h2{font-size:clamp(11px,1.3vw,17px);color:#ffd800;line-height:1.6;}
+.dsmon-storage-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0;flex:1;}
+.dsmon-storage-section{border:2px solid #406c99;background:#122345;min-width:0;padding:10px;}.dsmon-storage-section h3{font-size:9px;color:#8ee8ff;line-height:1.8;margin-bottom:10px;}
+.dsmon-storage-party{display:grid;grid-template-columns:1fr 1fr;gap:7px;}.dsmon-storage-vault{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-height:min(41vh,300px);overflow-y:auto;}
+.dsmon-storage-card,.dsmon-storage-empty{min-height:53px;min-width:0;background:#192e54;border:2px solid #416d9f;color:#fff9e8;display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;padding:4px;gap:2px;text-align:left;font:inherit;line-height:1.6;cursor:pointer;}
+.dsmon-storage-empty{display:flex;align-items:center;justify-content:center;opacity:.56;cursor:default;}
+.dsmon-storage-card img{grid-row:span 3;width:38px;height:38px;object-fit:contain;image-rendering:pixelated;}.dsmon-storage-card span{overflow-wrap:anywhere;}.dsmon-storage-card small{font-size:7px;color:#a6d4ed;}
+.dsmon-storage-card:hover,.dsmon-storage-card:focus-visible,.dsmon-storage-card.selected{border-color:#ffd800;color:#ffe974;background:#263b6d;outline:none;}.dsmon-storage-card.selected{box-shadow:inset 0 0 0 1px #ffd800;}
+.dsmon-storage-pages,.dsmon-storage-actions{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:7px;margin-top:9px;}
+.dsmon-storage-pages span{color:#b7cbe9;}.dsmon-storage-action{font:inherit;color:#fff9e8;border:2px solid #618abd;border-radius:3px;background:#1d3763;cursor:pointer;padding:8px;line-height:1.5;}
+.dsmon-storage-action:hover,.dsmon-storage-action:focus-visible{border-color:#ffd800;color:#ffd800;background:#36558a;outline:none;}.dsmon-storage-action:disabled{cursor:default;opacity:.45;}
+.dsmon-storage-footer{border-top:2px solid #355880;padding-top:8px;}.dsmon-storage-detail{font-size:8px;white-space:pre-line;line-height:1.8;min-height:26px;}
+.dsmon-storage-replace{position:absolute;inset:12%;z-index:2;padding:18px;overflow:auto;border:3px solid #ffd800;background:#102448;box-shadow:0 0 0 120vmax #000a;display:flex;flex-direction:column;gap:8px;line-height:1.7;}
+@media(max-width:740px){.dsmon-storage-screen{padding:7px;gap:5px;font-size:7px}.dsmon-storage-columns{grid-template-columns:1fr 1fr;gap:5px}.dsmon-storage-section{padding:5px}.dsmon-storage-section h3{font-size:7px}.dsmon-storage-party{grid-template-columns:1fr;gap:3px}.dsmon-storage-vault{grid-template-columns:1fr 1fr;gap:4px}.dsmon-storage-card{grid-template-columns:25px 1fr;min-height:35px}.dsmon-storage-card img{width:25px;height:25px}.dsmon-storage-card small{font-size:6px}.dsmon-storage-action{padding:5px}.dsmon-storage-footer{padding-top:4px}.dsmon-storage-detail{font-size:7px}}
+
+.dsmon-storage-hp{display:block;height:5px;background:#081626;border:1px solid #6180a5;width:100%;overflow:hidden;}.dsmon-storage-hp i{display:block;height:100%;background:#65d88e;}.dsmon-storage-hp i.mid{background:#e6c451;}.dsmon-storage-hp i.low{background:#e16c70;}

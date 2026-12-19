@@ -1,0 +1,99 @@
+/* DSMON — ajustes exclusivos de resolução/viewport (sem redesenhar o jogo).
+   As variáveis são recalculadas em js/responsive-viewport.js. */
+:root {
+  --dsmon-viewport-width: 100vw;
+  --dsmon-viewport-height: 100dvh;
+}
+
+html, body { max-width: 100%; }
+.game-screen {
+  width: var(--dsmon-viewport-width);
+  height: var(--dsmon-viewport-height);
+  max-width: 100%;
+}
+#particlesCanvas { width: 100%; height: 100%; }
+
+/* A exploração é um iframe na mesma página: ocupar somente a área disponível. */
+.dsmon-map-overlay {
+  width: var(--dsmon-viewport-width);
+  height: var(--dsmon-viewport-height);
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.dsmon-map-overlay iframe {
+  display: block;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  max-width: 100%;
+}
+
+/* Painéis e diálogos: conservam o desenho, mas não ultrapassam a janela. */
+.panel { max-height: var(--dsmon-viewport-height); }
+.panel-card {
+  max-width: calc(100% - 2px);
+  max-height: calc(var(--dsmon-viewport-height) - 24px);
+}
+.quiz-card .quiz-choices { min-width: 0; }
+.quiz-card .quiz-choice { min-width: 0; }
+.ready-card, .loading-card { max-width: 100%; }
+
+/* O criador tem layout próprio de 3 colunas. Mantemos as colunas; reduzimos
+   apenas a altura disponível quando a barra do Chrome ocupa mais espaço. */
+#character-creator { max-height: var(--dsmon-viewport-height); }
+#character-creator .character-shell {
+  max-height: calc(var(--dsmon-viewport-height) - 24px);
+}
+#character-creator .character-layout,
+#character-creator .character-roster,
+#character-creator .character-stage,
+#character-creator .character-inspector { min-width: 0; }
+
+/* Batalha: a grade original continua idêntica, mas a altura mínima pode rolar
+   internamente quando a janela está baixa, em vez de cortar os botões. */
+#dsmonGame #screen-battle {
+  height: var(--dsmon-viewport-height) !important;
+  max-height: var(--dsmon-viewport-height) !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+}
+#dsmonGame #screen-battle .dsmon-battle-content {
+  min-height: max(var(--dsmon-viewport-height), 630px) !important;
+}
+
+/* Os mesmos componentes no notebook de 720p precisam de um pouco menos
+   de margem vertical, sem mudar suas fontes, cores, bordas ou hover. */
+@media (max-height: 800px) and (min-width: 701px) {
+  .panel-card { padding-block: clamp(10px, 1.8vh, 18px); }
+  .quiz-card .quiz-levels { margin-block: clamp(10px, 2.3vh, 20px); }
+  .quiz-card .quiz-prompt { margin-block: clamp(8px, 1.8vh, 14px); }
+  #character-creator .character-shell {
+    max-height: calc(var(--dsmon-viewport-height) - 16px);
+  }
+}
+
+/* Telas pequenas: preserve a prévia e dê rolagem somente ao painel existente.
+   Nunca corte a confirmação final do personagem. */
+@media (max-width: 700px) {
+  #character-creator .character-shell {
+    max-height: calc(var(--dsmon-viewport-height) - 10px);
+    height: calc(var(--dsmon-viewport-height) - 10px);
+    overflow-y: auto;
+  }
+  .quiz-card .quiz-choices { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Muito pouca altura (janela restaurada ou zoom): permitir rolagem do próprio
+   painel. O corpo e a tela do jogo continuam sem rolagem horizontal. */
+@media (max-height: 620px) {
+  .panel { align-items: safe center; }
+  .panel-card { max-height: calc(var(--dsmon-viewport-height) - 12px); }
+  #character-creator .character-shell {
+    max-height: calc(var(--dsmon-viewport-height) - 12px);
+    overflow-y: auto;
+  }
+  #dsmonGame #screen-battle .dsmon-battle-content {
+    min-height: max(var(--dsmon-viewport-height), 540px) !important;
+  }
+}

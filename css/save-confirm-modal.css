@@ -1,0 +1,137 @@
+/* DSMON RPG — Confirmacao de exclusao; isolada da interface original. */
+.save-confirm-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  background: rgba(2, 7, 20, .78);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: save-confirm-shade-in 200ms ease both;
+}
+.save-confirm-overlay.is-closing {
+  pointer-events: all;
+  animation: save-confirm-shade-out 180ms ease both;
+}
+.save-confirm-dialog {
+  position: relative;
+  width: min(620px, 100%);
+  max-height: calc(100dvh - 36px);
+  overflow-y: auto;
+  padding: clamp(20px, 3.5vw, 34px) clamp(18px, 4vw, 42px) 21px;
+  border: 4px solid rgba(221, 244, 255, .84);
+  border-radius: 14px;
+  background: linear-gradient(157deg,#1b315a 0%,#0d1d40 48%,#09142c 100%);
+  box-shadow: 0 13px 0 rgba(0, 0, 0, .35),0 26px 65px rgba(0,0,0,.72),inset 0 0 0 4px rgba(128,200,244,.13),inset 0 0 36px rgba(63,130,208,.12);
+  text-align: center;
+  color: var(--white);
+  font-family: var(--font-pixel);
+  animation: save-confirm-card-in 250ms cubic-bezier(.17,.93,.25,1.15) both;
+}
+.save-confirm-overlay.is-closing .save-confirm-dialog {animation: save-confirm-card-out 175ms ease both;}
+.save-confirm-topline {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid rgba(142,232,255,.19);
+  color: #b2d5f4;
+  font-size: clamp(6px,.8vw,8px);
+  line-height: 1.8;
+}
+.save-confirm-topline span {color: var(--cyan);}
+.save-confirm-symbol {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 21px auto 15px;
+  border: 3px solid #ffd078;
+  border-radius: 13px;
+  background: linear-gradient(#774221,#4f2228);
+  color: #ffde86;
+  font-size: 30px;
+  line-height: 1;
+  box-shadow: 0 0 21px rgba(255,174,54,.16),inset 0 0 0 3px rgba(255,255,255,.09);
+}
+.save-confirm-dialog h2 {
+  color: var(--yellow);
+  font-size: clamp(15px,2.2vw,24px);
+  line-height: 1.55;
+  text-shadow: 2px 3px 0 #070816;
+}
+.save-confirm-description {
+  margin: 20px 0 15px;
+  color: #f7faff;
+  font-size: clamp(9px,1.12vw,12px);
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+.save-confirm-warning {
+  padding: 14px;
+  border: 2px solid rgba(251,142,128,.25);
+  border-radius: 7px;
+  background: rgba(98,21,35,.25);
+  color: #ffc6c3;
+  font-size: clamp(8px,.92vw,10px);
+  line-height: 2.1;
+}
+.save-confirm-error {
+  margin-top: 13px;
+  color: #ffafa8;
+  font-size: 9px;
+  line-height: 1.9;
+}
+.save-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 26px;
+}
+.save-confirm-button {
+  min-height: 60px;
+  padding: 12px 8px;
+  border: 3px solid rgba(242,249,255,.8);
+  border-radius: 8px;
+  color: #fff;
+  font-family: var(--font-pixel);
+  font-size: clamp(9px,1vw,11px);
+  line-height: 1.5;
+  text-shadow: 1px 2px 0 rgba(0,0,0,.6);
+  box-shadow: 0 5px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12);
+  cursor: pointer;
+  transition: transform 120ms ease, filter 120ms ease, box-shadow 120ms ease, border-color 120ms ease;
+}
+.save-confirm-cancel {background: linear-gradient(#245182,#122c52);}
+.save-confirm-delete {background: linear-gradient(#ea525c,#9f203a);}
+.save-confirm-button:hover:not(:disabled), .save-confirm-button:focus-visible, .save-confirm-button:focus:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--yellow);
+  filter: brightness(1.18);
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.46),0 0 18px rgba(255,216,0,.28);
+}
+.save-confirm-button:active:not(:disabled) {transform: translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.46);}
+.save-confirm-button:disabled {opacity:.55;cursor:progress;}
+.save-confirm-footer {margin-top: 24px;color:#9dbbd7;font-size: clamp(6px,.7vw,8px);line-height:1.8;}
+.save-confirm-footer span {color:var(--yellow);padding:0 5px;}
+@keyframes save-confirm-shade-in {from {opacity:0;}to{opacity:1;}}
+@keyframes save-confirm-shade-out {from {opacity:1;}to{opacity:0;}}
+@keyframes save-confirm-card-in {from{opacity:0;transform:translateY(19px) scale(.95);}to{opacity:1;transform:translateY(0) scale(1);}}
+@keyframes save-confirm-card-out {from{opacity:1;transform:translateY(0) scale(1);}to{opacity:0;transform:translateY(13px) scale(.97);}}
+@media (max-width: 480px) {
+  .save-confirm-topline {flex-direction:column;gap:0;}
+  .save-confirm-dialog {padding:18px 14px;}
+  .save-confirm-actions {grid-template-columns:1fr;gap:12px;}
+  .save-confirm-button {min-height:52px;}
+  .save-confirm-symbol {margin-top:13px;}
+  .save-confirm-footer {margin-top:15px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .save-confirm-overlay,.save-confirm-dialog,.save-confirm-overlay.is-closing,.save-confirm-overlay.is-closing .save-confirm-dialog {animation:none;}
+  .save-confirm-button {transition:none;}
+}

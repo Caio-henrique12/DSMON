@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<!--
+  Define que este arquivo usa HTML5.
+  Isso ajuda o navegador a interpretar o código corretamente.
+-->
+<html lang="pt-BR">
+<!--
+  lang="pt-BR" informa que o idioma principal da página é Português do Brasil.
+-->
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DSMON RPG</title>
+  <!-- Favicon original do DSMON (duas cobras); versao nova para atualizar o cache do Chrome. -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png?v=2" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png?v=2" />
+  <link rel="shortcut icon" type="image/x-icon" href="assets/icons/favicon.ico?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png?v=2" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/original-main-menu-shared.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/cards.css" />
+  <link rel="stylesheet" href="css/quiz.css" />
+  <link rel="stylesheet" href="css/world-integration.css" />
+  <link rel="stylesheet" href="css/world-menu.css" />
+  <link rel="stylesheet" href="css/trainer-party.css" />
+  <link rel="stylesheet" href="css/battle-improvements.css" />
+  <link rel="stylesheet" href="css/biome-battles.css" />
+  <link rel="stylesheet" href="css/elemental-types.css" />
+  <link rel="stylesheet" href="css/team-indicators.css" />
+  <link rel="stylesheet" href="css/character-creator.css" />
+  <link rel="stylesheet" href="css/capture-animation.css" />
+  <link rel="stylesheet" href="css/dsmon-scrollbars.css" />
+  <link rel="stylesheet" href="css/save-confirm-modal.css" />
+  <link rel="stylesheet" href="css/responsive-viewport.css" />
+</head>
+
+<body>
+  <main class="game-screen" id="gameScreen">
+
+    <video class="background-video" autoplay muted loop playsinline>
+      <source src="assets/imagens/Fundo.mp4" type="video/mp4" />
+    </video>
+
+    <div class="background-darkness" id="backgroundDarkness"></div>
+    <div class="vignette"></div>
+    <div class="aurora"></div>
+    <canvas id="particlesCanvas" aria-hidden="true"></canvas>
+
+    <!-- TELA INICIAL: PRESSIONE PARA CONTINUAR -->
+    <section class="press-screen" id="pressScreen">
+      <div class="press-box">
+        <span class="press-text">- Pressione para continuar -</span>
+      </div>
+    </section>
+
+    <!-- MENU PRINCIPAL -->
+    <section class="menu-screen hidden" id="menuScreen">
+      <header class="game-logo">
+        <img class="logo-image" src="assets/imagens/Logo.png" alt="Logo do jogo" />
+        <p>Uma nova jornada começa</p>
+      </header>
+
+      <nav class="main-menu" aria-label="Menu principal">
+        <button class="menu-button selected" data-action="start" type="button">Iniciar</button>
+        <button class="menu-button" data-action="options" type="button">Opções</button>
+        <button class="menu-button" data-action="credits" type="button">Créditos</button>
+        <button class="menu-button" data-action="extras" type="button">Extras</button>
+      </nav>
+
+      <footer class="game-footer">
+        <span>v0.5 Build 005 - Desafio de Código</span>
+        <span>W/S ou ↑/↓ para navegar • Enter para selecionar</span>
+      </footer>
+    </section>
+
+    <!-- TELA DE LOADING -->
+    <section class="loading-screen hidden" id="loadingScreen">
+      <div class="loading-ambient">
+        <div class="ambient-wave wave-1"></div>
+        <div class="ambient-wave wave-2"></div>
+        <div class="ambient-wave wave-3"></div>
+
+        <span class="ambient-pixel px-1"></span>
+        <span class="ambient-pixel px-2"></span>
+        <span class="ambient-pixel px-3"></span>
+        <span class="ambient-pixel px-4"></span>
+        <span class="ambient-pixel px-5"></span>
+        <span class="ambient-pixel px-6"></span>
+        <span class="ambient-pixel px-7"></span>
+        <span class="ambient-pixel px-8"></span>
+
+        <span class="ambient-rune rune-1"></span>
+        <span class="ambient-rune rune-2"></span>
+        <span class="ambient-rune rune-3"></span>
+      </div>
+
+      <div class="loading-card">
+        <div class="loading-corner corner-tl"></div>
+        <div class="loading-corner corner-tr"></div>
+        <div class="loading-corner corner-bl"></div>
+        <div class="loading-corner corner-br"></div>
+
+        <img class="loading-logo" src="assets/imagens/Logo.png" alt="Logo do jogo" />
+
+        <div class="loading-emblem" aria-hidden="true">
+          <span class="emblem-ring"></span>
+          <span class="emblem-core"></span>
+          <span class="emblem-dot"></span>
+        </div>
+
+        <p class="loading-title">Preparando sua aventura</p>
+        <div class="loading-divider"></div>
+
+        <p class="loading-text">
+          <span id="loadingText">Carregando mundo</span><span class="loading-dots" aria-hidden="true"></span>
+        </p>
+
+        <div class="loading-bar-frame">
+          <div class="loading-bar">
+            <div class="loading-progress" id="loadingProgress"></div>
+            <div class="loading-shine"></div>
+          </div>
+        </div>
+
+        <div class="loading-meta">
+          <span class="loading-phase" id="loadingPhase">Inicializando...</span>
+          <span class="loading-percent" id="loadingPercent">0%</span>
+        </div>
+
+        <p class="loading-tip" id="loadingTip">Preparando sua aventura...</p>
+      </div>
+    </section>
+
+    <!-- TELA FINAL DEPOIS DO LOADING -->
+    <section class="ready-screen hidden" id="readyScreen">
+      <div class="ready-card">
+        <div class="ready-glow"></div>
+        <img class="ready-logo" src="assets/imagens/Logo.png" alt="Logo do jogo" />
+        <h1>Bem-vindo à aventura</h1>
+        <p>O mundo foi carregado com sucesso.</p>
+        <div class="ready-divider"></div>
+        <span class="ready-press">Pressione Enter ou clique para começar</span>
+        <button class="panel-button panel-button-pixel ready-back-button" id="readyBackButton" type="button">
+          Voltar ao menu
+        </button>
+      </div>
+    </section>
+
+    <!-- JOGO DSMON: SELEÇÃO, ARENA E BATALHA -->
+    <section class="dsmon-world-screen hidden" id="dsmonGame">
+      <div class="dsmon-game-shell">
+
+        <!-- SELEÇÃO DE CRIATURA -->
+        <section class="dsmon-step active" id="screen-chars">
+          <img class="dsmon-inner-logo" src="assets/imagens/Logo.png" alt="DS MON" />
+          <div class="dsmon-screen-kicker">// NOVA JORNADA // ESCOLHA SEU PARCEIRO //</div>
+          <h1 class="dsmon-step-title">ESCOLHA SEU DSMON</h1>
+          <p class="dsmon-step-subtitle">Selecione o DSMON que acompanhará você nesta aventura.</p>
+          <div class="dsmon-quiz-summary" id="dsmonQuizSummary" aria-live="polite"></div>
+          <div class="dsmon-cards-row" id="char-cards"></div>
+          <div class="dsmon-hint" id="char-hint">&lt; Selecione uma criatura &gt;</div>
+          <div class="dsmon-nav-row">
+            <button class="dsmon-btn dsmon-btn-outline" id="btn-back-menu" type="button">← MENU</button>
+            <button class="dsmon-btn dsmon-btn-gold" id="btn-to-arena" type="button" disabled>ESCOLHER ARENA →</button>
+            <button class="dsmon-btn dsmon-btn-gold" id="btn-explore" type="button" disabled>EXPLORAR CIDADES →</button>
+          </div>
+        </section>
+
+        <!-- SELEÇÃO DE ARENA -->
+        <section class="dsmon-step" id="screen-arena">
+          <img class="dsmon-inner-logo small" src="assets/imagens/Logo.png" alt="DS MON" />
+          <h1 class="dsmon-step-title">SELECIONAR ARENA</h1>
+          <p class="dsmon-step-subtitle">// O cenário modifica os atributos elementais //</p>
+          <div class="dsmon-cards-row arena-row" id="arena-cards"></div>
+          <div class="dsmon-nav-row">
+            <button class="dsmon-btn dsmon-btn-outline" id="btn-back-chars" type="button">← VOLTAR</button>
+            <button class="dsmon-btn dsmon-btn-gold" id="btn-to-battle" type="button" disabled>⚔ BATALHAR!</button>
+          </div>
+        </section>
+
+        <!-- BATALHA -->
+        <section class="dsmon-step battle-step" id="screen-battle">
+          <div class="dsmon-arena-bg" id="arena-bg"></div>
+          <video class="dsmon-arena-video" id="arena-video" muted loop playsinline preload="auto" aria-hidden="true"></video>
+          <div class="dsmon-arena-overlay"></div>
+          <div class="dsmon-scene" id="dsmon-scene" data-biome="forest" aria-hidden="true">
+            <div class="scene-mist"></div><div class="scene-horizon"></div>
+            <div class="scene-structures"></div><div class="scene-code">&gt; run()<span>if (ready) {}</span></div>
+            <div class="scene-terrain"></div><div class="scene-near-ground"></div>
+            <div class="scene-particles"></div>
+          </div>
+
+          <div id="main-type-guide" class="elemental-guide" hidden role="region" aria-label="Tabela elemental">
+            <div class="elemental-guide-top"><strong>GUIA ELEMENTAL DSMON</strong><button type="button" class="elemental-guide-close" aria-label="Fechar tabela">FECHAR ✕</button></div>
+            <div class="elemental-guide-body"></div>
+          </div>
+          <div id="elemental-battle-feedback" class="elemental-fx" aria-live="polite" aria-atomic="true"></div>
+          <div class="dsmon-battle-content">
+            <div class="dsmon-battle-hud">
+              <div class="dsmon-fighter-hud">
+                <div class="dsmon-hud-top"><span id="hp-name">—</span><span id="hp-lv">Lv.1</span></div>
+                <div class="dsmon-hp-row"><b>HP</b><div class="dsmon-hp-bg"><div class="dsmon-hp-fill" id="hp-fill"></div></div><span id="hp-val">100/100</span></div>
+                <div class="dsmon-exp-bg"><div class="dsmon-exp-fill" id="hp-exp"></div></div>
+                <div class="dsmon-status-row" id="hp-stat"></div>
+                <div class="dsmon-party-ribbon" id="dsmon-player-party" aria-label="Equipe do jogador"></div>
+              </div>
+
+              <div class="dsmon-vs">VS</div>
+
+              <div class="dsmon-fighter-hud enemy-hud">
+                <div class="dsmon-hud-top"><span id="he-name">—</span><span id="he-lv">Lv.1</span></div>
+                <div class="dsmon-hp-row"><b>HP</b><div class="dsmon-hp-bg"><div class="dsmon-hp-fill" id="he-fill"></div></div><span id="he-val">100/100</span></div>
+                <div class="dsmon-exp-bg"><div class="dsmon-exp-fill enemy" id="he-exp"></div></div>
+                <div class="dsmon-status-row" id="he-stat"></div>
+                <div class="dsmon-party-ribbon" id="dsmon-enemy-party" aria-label="Equipe adversária"></div>
+              </div>
+            </div>
+
+            <div class="dsmon-fighters">
+              <!-- Animador isolado do HUD: somente a área entre as criaturas. -->
+              <div id="capture-stage" class="dsmon-capture-stage" aria-hidden="true">
+                <div id="capture-trainer" class="dsmon-capture-trainer"></div>
+                <div id="capture-glow" class="dsmon-capture-glow"></div>
+                <div id="capture-particles" class="dsmon-capture-particles"></div>
+                <div id="capture-capsule" class="dsmon-capture-ball"></div>
+              </div>
+              <div class="dsmon-fighter-wrap" id="pw">
+                <img class="dsmon-fighter-sprite" id="ps" src="" alt="Criatura do jogador" />
+                <div class="dsmon-platform"></div>
+              </div>
+              <div class="dsmon-fighter-wrap enemy" id="ew">
+                <img class="dsmon-fighter-sprite enemy-sprite" id="es" src="" alt="Criatura inimiga" />
+                <div class="dsmon-platform"></div>
+              </div>
+            </div>
+
+            <div class="dsmon-log-wrap"><div class="dsmon-battle-log" id="blog"></div></div>
+            <div class="dsmon-matchup" id="matchup"></div>
+            <div class="dsmon-turn" id="turn-ind">Seu turno — escolha uma habilidade</div>
+            <div class="dsmon-battle-skills" id="bskills"></div>
+            <div class="dsmon-battle-actions" aria-label="Ações da batalha">
+              <button class="dsmon-btn dsmon-btn-gold world-battle-return hidden" id="btn-capture-world" type="button" aria-label="Tentar capturar DSMON selvagem">TENTAR CAPTURAR</button>
+              <button class="dsmon-btn dsmon-btn-outline hidden" id="btn-switch-world" type="button">TROCAR DSMON</button>
+              <button class="dsmon-btn dsmon-btn-outline battle-exit" id="btn-exit-battle" type="button">← SAIR DA BATALHA</button>
+            </div>
+          </div>
+
+          <!-- Troca de equipe preserva a batalha e a vida de cada DSMON. -->
+          <div class="dsmon-world-switch hidden" id="world-switch-overlay" role="dialog" aria-modal="true" aria-label="Escolher DSMON da equipe">
+            <div class="dsmon-world-switch-card">
+              <h2 id="world-switch-title">ESCOLHA SEU PRÓXIMO DSMON</h2>
+              <p id="world-switch-description">Escolha uma criatura com energia para continuar o combate.</p>
+              <div class="dsmon-world-switch-list" id="world-switch-list"></div>
+              <button class="dsmon-btn dsmon-btn-outline" type="button" id="world-switch-cancel">CANCELAR</button>
+            </div>
+          </div>
+
+          <!-- EVOLUÇÃO -->
+          <div class="dsmon-popup evolution-popup" id="evo-popup">
+            <div class="dsmon-popup-card evolution-card">
+              <div class="dsmon-popup-kicker">DSMON // EVOLUÇÃO CONFIRMADA</div>
+              <div class="dsmon-result-icon evolution-icon">✦</div>
+              <h2>EVOLUÇÃO!</h2>
+              <p class="evolution-subtitle" id="evo-desc"></p>
+
+              <div class="dsmon-evo-row">
+                <div class="dsmon-evo-stage">
+                  <span class="dsmon-evo-label">FORMA ATUAL</span>
+                  <img id="evo-before" src="" alt="Forma anterior" />
+                  <strong id="evo-before-name">—</strong>
+                </div>
+                <div class="dsmon-evo-arrow">➜</div>
+                <div class="dsmon-evo-stage evolved">
+                  <span class="dsmon-evo-label">NOVA FORMA</span>
+                  <img id="evo-after" src="" alt="Nova forma" />
+                  <strong id="evo-after-name">—</strong>
+                </div>
+              </div>
+
+              <div class="dsmon-evo-level-line" id="evo-level-line">NÍVEL 1 → NÍVEL 2</div>
+              <div class="dsmon-evo-upgrades" id="evo-upgrades"></div>
+
+              <div class="dsmon-popup-tip">A nova forma foi registrada no save. Agora escolha a arena da próxima batalha.</div>
+              <button class="dsmon-btn dsmon-btn-gold popup-main-action" id="btn-evo-ok" type="button">ESCOLHER ARENA →</button>
+              <button class="dsmon-btn dsmon-btn-outline world-battle-return hidden" id="btn-evo-world" type="button">CONTINUAR →</button>
+            </div>
+          </div>
+
+          <!-- RESULTADO -->
+          <div class="dsmon-popup result-popup" id="result-ol">
+            <div class="dsmon-popup-card result-card">
+              <div class="dsmon-popup-kicker" id="res-kicker">DSMON // RESULTADO</div>
+              <div class="dsmon-result-icon" id="res-em">🏆</div>
+              <h2 id="res-title">VITÓRIA!</h2>
+              <p id="res-sub"></p>
+
+
+              <div class="dsmon-result-metrics">
+                <div class="dsmon-result-metric">
+                  <span>TEMPO</span>
+                  <strong id="res-time">00:00</strong>
+                  <small>sobrevivência</small>
+                </div>
+                <div class="dsmon-result-metric">
+                  <span>VITÓRIAS</span>
+                  <strong id="res-victories">0</strong>
+                  <small>salvas</small>
+                </div>
+                <div class="dsmon-result-metric">
+                  <span>FORMA</span>
+                  <strong id="res-level">Lv.1</strong>
+                  <small id="res-form-name">—</small>
+                </div>
+              </div>
+
+              <div id="res-stats"></div>
+              <div class="result-actions">
+                <button class="dsmon-btn dsmon-btn-gold popup-main-action" id="btn-again" type="button">ESCOLHER PRÓXIMA ARENA →</button>
+                <button class="dsmon-btn dsmon-btn-outline" id="btn-select-other" type="button">SELECIONAR OUTRO DSMON</button>
+                <button class="dsmon-btn dsmon-btn-outline" id="btn-result-menu" type="button">MENU PRINCIPAL</button>
+                <button class="dsmon-btn dsmon-btn-gold world-battle-return hidden" id="btn-result-world" type="button">CONTINUAR →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- O mapa inicia primeiro; seleção ORIGINAL DSMON aparece apenas no laboratório. -->
+    <section class="dsmon-map-overlay hidden" id="dsmon-map-overlay" aria-label="Exploração da cidade">
+      <iframe id="dsmon-map-frame" title="Mapa interativo DSMON" src="aventura/index.html" allow="autoplay; fullscreen"></iframe>
+      <div class="dsmon-save-manager hidden" id="world-save-manager" role="dialog" aria-modal="true" aria-labelledby="world-save-heading">
+        <div class="dsmon-save-manager-card">
+          <h2 id="world-save-heading">CARREGAR OUTRO SAVE</h2>
+          <p>Escolha um arquivo. Nenhum progresso será misturado entre os slots.</p>
+          <div id="world-save-items" class="dsmon-save-manager-items"></div>
+          <button id="world-save-cancel" type="button" class="menu-button">CANCELAR</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL DE SELEÇÃO DE SAVE -->
+    <section class="panel hidden" id="saveSelectPanel">
+      <div class="panel-card panel-card-pixel save-select-card">
+        <div class="panel-header">
+          <span class="panel-badge">ARQUIVOS</span>
+          <h2>Selecione um arquivo.</h2>
+          <p class="panel-subtitle">Escolha um save para continuar ou use um slot vazio para começar uma nova aventura.</p>
+        </div>
+        <div class="panel-divider"></div>
+
+        <div class="save-slots-list" id="saveSlotsList" aria-label="Arquivos de save"></div>
+
+        <div class="save-actions">
+          <button class="panel-button panel-button-pixel save-action-primary" id="loadSaveButton" type="button">CONTINUAR</button>
+          <button class="panel-button panel-button-pixel save-action-secondary" id="newSaveButton" type="button">NOVO JOGO</button>
+          <button class="panel-button panel-button-pixel save-action-delete" id="deleteSaveButton" type="button">APAGAR</button>
+        </div>
+
+        <p class="save-select-hint" id="saveSelectHint">Selecione um arquivo.</p>
+        <button class="panel-button panel-button-pixel" data-close-panel type="button">Voltar</button>
+      </div>
+    </section>
+
+    <!-- Confirmacao segura de exclusao. Fica sobre a selecao de saves, sem janelas nativas do navegador. -->
+    <div id="saveConfirmOverlay" class="save-confirm-overlay hidden" aria-hidden="true">
+      <section class="save-confirm-dialog" role="alertdialog" aria-modal="true"
+        aria-labelledby="saveConfirmTitle" aria-describedby="saveConfirmDescription saveConfirmWarning">
+        <div class="save-confirm-topline" aria-hidden="true">DSMON RPG <span>◆ SISTEMA DE SAVES</span></div>
+        <div class="save-confirm-symbol" aria-hidden="true">!</div>
+        <h2 id="saveConfirmTitle">APAGAR SAVE?</h2>
+        <p class="save-confirm-description" id="saveConfirmDescription">Tem certeza que deseja apagar este arquivo?</p>
+        <p class="save-confirm-warning" id="saveConfirmWarning">Todo o progresso deste arquivo será perdido. Esta ação não pode ser desfeita.</p>
+        <p class="save-confirm-error hidden" id="saveConfirmError" role="alert" aria-live="assertive"></p>
+        <div class="save-confirm-actions">
+          <button class="save-confirm-button save-confirm-cancel" id="saveConfirmCancel" type="button">CANCELAR</button>
+          <button class="save-confirm-button save-confirm-delete" id="saveConfirmDelete" type="button">APAGAR SAVE</button>
+        </div>
+        <p class="save-confirm-footer">ESC PARA CANCELAR <span aria-hidden="true">•</span> ENTER PARA SELECIONAR</p>
+      </section>
+    </div>
+
+    <!-- DESAFIO DE PROGRAMAÇÃO: aparece depois de escolher um save.
+         O quiz é respondido antes de carregar a aventura, sem apagar progresso. -->
+    <section class="panel hidden" id="quizPanel" aria-label="Desafio de programação">
+      <div class="panel-card panel-card-pixel quiz-card">
+        <div class="panel-header">
+          <span class="panel-badge">DESAFIO DE CÓDIGO</span>
+          <h2>Prepare seu DSMON</h2>
+          <p class="panel-subtitle" id="quizSubtitle">Qual seu nível de conhecimento em programação?</p>
+        </div>
+        <div class="panel-divider"></div>
+        <div id="quizChooseDifficulty" class="quiz-levels" aria-label="Nível de conhecimento">
+          <button type="button" class="panel-button panel-button-pixel quiz-level" data-quiz-level="easy">COMEÇANDO</button>
+          <button type="button" class="panel-button panel-button-pixel quiz-level" data-quiz-level="medium">APRENDENDO</button>
+          <button type="button" class="panel-button panel-button-pixel quiz-level" data-quiz-level="hard">PRATICANDO</button>
+        </div>
+        <div id="quizQuestionArea" class="quiz-questions hidden">
+          <div class="quiz-progress-label" id="quizProgress" aria-live="polite"></div>
+          <div class="quiz-qte hidden" id="quizQteClock" aria-live="off"><span>DECISÃO RÁPIDA</span><b id="quizQteCount">18s</b><div class="quiz-qte-meter"><i id="quizQteFill"></i></div></div>
+          <h3 class="quiz-prompt" id="quizPrompt"></h3>
+          <p class="quiz-code-hint" id="quizCodeHint"></p>
+          <div id="quizChoices" class="quiz-choices"></div>
+          <button type="button" id="quizAnswerMode" class="quiz-answer-mode hidden">✎ PREFIRO DIGITAR</button>
+          <form id="quizHardForm" class="quiz-hard-form hidden" autocomplete="off">
+            <label for="quizAnswerInput">Escreva o código (ou volte para as alternativas):</label>
+            <input type="text" id="quizAnswerInput" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Resposta em código" placeholder="Ex.: print('Oi')" />
+            <button type="submit" class="panel-button panel-button-pixel">RESPONDER</button>
+          </form>
+          <div class="quiz-feedback hidden" id="quizFeedback" role="status" aria-live="polite"></div>
+          <button type="button" class="panel-button panel-button-pixel quiz-next hidden" id="quizNextButton">PRÓXIMA PERGUNTA →</button>
+        </div>
+        <div id="quizSummary" class="quiz-summary hidden" aria-live="polite"></div>
+        <button type="button" class="panel-button panel-button-pixel quiz-back" id="quizBackButton">← VOLTAR AO MENU</button>
+      </div>
+    </section>
+
+    <!-- PAINEL DE CONFIRMAÇÃO DO BOTÃO INICIAR -->
+    <section class="panel hidden" id="confirmPanel">
+      <div class="panel-card panel-card-pixel confirm-card">
+        <div class="panel-header">
+          <span class="panel-badge">INICIAR</span>
+          <h2>Nova aventura</h2>
+          <p class="panel-subtitle">Deseja realmente iniciar a aventura?</p>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="confirm-box">
+          <p class="confirm-text">
+            O mundo será carregado e sua jornada vai começar.
+          </p>
+          <div class="confirm-buttons">
+            <button class="panel-button panel-button-pixel" id="confirmStartButton" type="button">Sim, iniciar</button>
+            <button class="panel-button panel-button-pixel confirm-no-button" id="cancelStartButton" type="button">Não, voltar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAINEL DE OPÇÕES -->
+    <section class="panel hidden" id="optionsPanel">
+      <div class="panel-card panel-card-pixel options-card">
+        <div class="panel-header">
+          <span class="panel-badge">MENU</span>
+          <h2>Opções</h2>
+          <p class="panel-subtitle">Ajuste sua aventura do seu jeito</p>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="options-grid">
+
+          <!-- Área de áudio -->
+          <div class="option-box">
+            <div class="option-title-row">
+              <span class="option-title">Áudio</span>
+              <span class="option-icon">♫</span>
+            </div>
+            <label class="option-row option-row-pixel">
+              <span class="option-label">Volume</span>
+              <span class="option-hint">Controla a música e os sons do jogo</span>
+              <input id="volumeRange" type="range" min="0" max="100" value="70" />
+            </label>
+            <label class="option-row option-row-pixel">
+              <span class="option-label">Músicas</span><span class="option-hint">Volume da trilha sonora</span>
+              <input id="dsmonMusicRange" type="range" min="0" max="100" value="35" />
+            </label>
+            <label class="option-row option-row-pixel">
+              <span class="option-label">Efeitos</span><span class="option-hint">Ataques, passos e interface</span>
+              <input id="dsmonSfxRange" type="range" min="0" max="100" value="65" />
+            </label>
+            <label class="option-row option-row-pixel">
+              <span class="option-label">Ambiente</span><span class="option-hint">Florestas e cavernas</span>
+              <input id="dsmonAmbientRange" type="range" min="0" max="100" value="40" />
+            </label>
+            <div class="option-row option-row-pixel">
+              <span class="option-label">Som geral</span>
+              <span class="option-hint">Liga ou desliga todos os sons</span>
+              <button class="small-option-button" id="muteButton" type="button">Som: Ligado</button>
+            </div>
+          </div>
+
+          <!-- Área visual -->
+          <div class="option-box">
+            <div class="option-title-row">
+              <span class="option-title">Visual</span>
+              <span class="option-icon">✦</span>
+            </div>
+            <label class="option-row option-row-pixel">
+              <span class="option-label">Intensidade do escuro</span>
+              <span class="option-hint">Deixa o vídeo de fundo mais escuro ou mais claro</span>
+              <input id="darknessRange" type="range" min="0" max="80" value="22" />
+            </label>
+            <label class="option-row option-row-pixel">
+              <span class="option-label">Velocidade das partículas</span>
+              <span class="option-hint">Ajusta o movimento dos brilhos no fundo</span>
+              <input id="speedRange" type="range" min="1" max="10" value="4" />
+            </label>
+            <label class="option-row option-row-pixel checkbox-pixel-row">
+              <div class="checkbox-line">
+                <input id="logoAnimationToggle" type="checkbox" checked />
+                <span class="option-label">Animação da logo</span>
+              </div>
+              <span class="option-hint">Liga ou desliga o movimento da logo</span>
+            </label>
+            <label class="option-row option-row-pixel checkbox-pixel-row">
+              <div class="checkbox-line">
+                <input id="shakeToggle" type="checkbox" checked />
+                <span class="option-label">Tremor da tela</span>
+              </div>
+              <span class="option-hint">Adiciona impacto leve ao selecionar ações</span>
+            </label>
+            <div class="option-row option-row-pixel">
+              <span class="option-label">Qualidade visual</span>
+              <span class="option-hint">Controla a quantidade de efeitos no fundo</span>
+              <div class="quality-button-group" role="group" aria-label="Qualidade visual">
+                <button class="quality-button" data-quality="low" type="button">Baixa</button>
+                <button class="quality-button is-active" data-quality="medium" type="button">Média</button>
+                <button class="quality-button" data-quality="high" type="button">Alta</button>
+              </div>
+            </div>
+            <div class="option-row option-row-pixel">
+              <span class="option-label">Tela cheia</span>
+              <span class="option-hint">Abre ou fecha o modo tela cheia</span>
+              <button class="small-option-button" id="fullscreenButton" type="button">Ativar tela cheia</button>
+            </div>
+            <div class="option-row option-row-pixel">
+              <span class="option-label">Guia elemental</span>
+              <span class="option-hint">Consulte as vantagens e fraquezas das criaturas</span>
+              <button class="small-option-button" id="openElementalGuide" type="button">Consultar</button>
+            </div>
+          </div>
+</div>
+        <button class="panel-button panel-button-pixel" data-close-panel type="button">Voltar</button>
+      </div>
+    </section>
+
+    <!-- PAINEL DE CRÉDITOS -->
+    <section class="panel hidden" id="creditsPanel">
+      <div class="panel-card panel-card-pixel">
+        <div class="panel-header">
+          <span class="panel-badge">INFO</span>
+          <h2>Créditos</h2>
+          <p class="panel-subtitle">Equipe responsável pelo projeto</p>
+        </div>
+        <div class="panel-divider"></div>
+        <div class="credits-box">
+          <div class="credits-title-row">
+            <span class="option-title">Equipe</span>
+            <span class="option-icon">★</span>
+          </div>
+          <ul class="credits-list">
+            <li class="credits-item credit-animate credit-delay-1"><span class="credits-role">Dev:</span><span class="credits-name">Thiago Martins</span></li>
+            <li class="credits-item credit-animate credit-delay-2"><span class="credits-role">Dev:</span><span class="credits-name">Carlos Moraes</span></li>
+            <li class="credits-item credit-animate credit-delay-3"><span class="credits-role">Dev:</span><span class="credits-name">Caio Henrique</span></li>
+            <li class="credits-item credit-animate credit-delay-4"><span class="credits-role">Design:</span><span class="credits-name">Daniel Barbosa</span></li>
+            <li class="credits-item credit-animate credit-delay-5"><span class="credits-role">Testador:</span><span class="credits-name">Gabriel Monteiro</span></li>
+            <li class="credits-item credit-animate credit-delay-6"><span class="credits-role">Testadora:</span><span class="credits-name">Miria Correia</span></li>
+          </ul>
+        </div>
+        <button class="panel-button panel-button-pixel" data-close-panel type="button">Voltar</button>
+      </div>
+    </section>
+
+    <!-- PAINEL EXTRAS -->
+    <section class="panel hidden" id="extrasPanel">
+      <div class="panel-card panel-card-pixel">
+        <div class="panel-header">
+          <span class="panel-badge">EXTRA</span>
+          <h2>Extras</h2>
+          <p class="panel-subtitle">Informações adicionais do projeto</p>
+        </div>
+        <div class="panel-divider"></div>
+
+        <div class="extras-box">
+          <div class="extras-title-row">
+            <span class="option-title">Controles</span>
+            <span class="option-icon">◆</span>
+          </div>
+          <div class="extras-info-card"><span class="extras-label">W / S:</span><span class="extras-value">Navegar pelo menu.</span></div>
+          <div class="extras-info-card"><span class="extras-label">↑ / ↓:</span><span class="extras-value">Navegar pelo menu.</span></div>
+          <div class="extras-info-card"><span class="extras-label">Enter:</span><span class="extras-value">Selecionar opção.</span></div>
+          <div class="extras-info-card"><span class="extras-label">Esc:</span><span class="extras-value">Voltar ou fechar painel.</span></div>
+          <div class="extras-info-card"><span class="extras-label">Mouse:</span><span class="extras-value">Selecionar e clicar nas opções.</span></div>
+        </div>
+        <div class="extras-box">
+          <div class="extras-title-row">
+            <span class="option-title">Versão do jogo</span>
+            <span class="option-icon">◆</span>
+          </div>
+          <div class="extras-info-card"><span class="extras-label">Nome:</span><span class="extras-value">DS MON</span></div>
+          <div class="extras-info-card"><span class="extras-label">Versão:</span><span class="extras-value">v0.5 Build 005 - Desafio de Código</span></div>
+          <div class="extras-info-card"><span class="extras-label">Status:</span><span class="extras-value">Quiz de programação integrado às batalhas</span></div>
+        </div>
+        <div class="extras-box">
+          <div class="extras-title-row">
+            <span class="option-title">Licenças dos sons</span>
+            <span class="option-icon">♫</span>
+          </div>
+          <div class="extras-info-card"><span class="extras-label">Click:</span><span class="extras-value">NenadSimic - OpenGameArt - CC-BY 3.0</span></div>
+          <div class="extras-info-card"><span class="extras-label">Hover:</span><span class="extras-value">NenadSimic - OpenGameArt - CC-BY 3.0</span></div>
+          <div class="extras-info-card"><span class="extras-label">Música:</span><span class="extras-value">Jesús Lastra - OpenGameArt - licença a confirmar</span></div>
+        </div>
+        <button class="panel-button panel-button-pixel" data-close-panel type="button">Voltar</button>
+      </div>
+    </section>
+
+    <!-- Transição de batalha: não interfere nos botões do mapa nem no salvamento. -->
+          <!-- Mensagens de captura não cobrem o HUD, ataques ou botão de captura. -->
+          <div id="capture-feedback" class="dsmon-capture-feedback" role="status" aria-live="polite"></div>
+          <div id="capture-result" class="dsmon-capture-result" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="capture-heading">
+            <div class="dsmon-capture-card">
+              <span class="dsmon-capture-kicker">DSMON // NOVA CAPTURA</span>
+              <div class="dsmon-capture-img-holder"><img id="capture-image" src="" alt="" /></div>
+              <h2 id="capture-heading">Captura realizada!</h2>
+              <p id="capture-subtitle">DSMON registrado na coleção.</p>
+              <button id="capture-continue" class="dsmon-btn dsmon-btn-gold" type="button">CONTINUAR →</button>
+            </div>
+          </div>
+
+
+    <!-- Personagem: depois do quiz, antes da história; também opcional em saves antigos. -->
+    <!-- Tela de personagem: galeria / palco central / visual de exploração.
+         Botões, fonte, sombras, amarelo e animação de seleção usam o menu inicial original. -->
+    <section id="character-creator" class="hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="character-heading">
+      <div class="character-shell">
+        <header class="character-header">
+          <div class="character-header-copy">
+            <span class="character-eyebrow">DSMON <span aria-hidden="true">//</span> SUA JORNADA COMEÇA AQUI</span>
+            <h2 id="character-heading">ESCOLHA SEU TREINADOR</h2>
+            <p class="character-lede">Seu visual será usado durante toda a exploração.</p>
+          </div>
+          <span class="character-progress">PERSONAGEM <b>03 / 04</b></span>
+        </header>
+        <div class="character-layout">
+          <aside class="character-roster" aria-label="Seleção de modelos de treinador">
+            <div class="character-panel-heading"><span class="character-section-heading">01 / MODELOS</span><span>8 opções</span></div>
+            <div id="character-options" role="group" aria-label="Modelos disponíveis"></div>
+            <p class="character-roster-hint">Selecione com o mouse ou use as setas no teclado.</p>
+          </aside>
+          <section class="character-stage" aria-label="Palco do personagem escolhido">
+            <div class="character-stage-top"><span class="character-section-heading">SEU PROTAGONISTA</span><span class="character-pixel-indicator">PIXEL ART / ORIGINAL</span></div>
+            <div class="character-scenery">
+              <span class="character-stage-glow" aria-hidden="true"></span>
+              <span class="character-stage-horizon" aria-hidden="true"></span>
+              <span class="character-stage-platform" aria-hidden="true"></span>
+              <canvas id="character-preview" width="256" height="256" aria-label="Prévia animada do personagem completo"></canvas>
+            </div>
+            <div class="character-stage-nameplate">
+              <span class="character-stage-kicker">MODELO SELECIONADO</span>
+              <strong id="character-selection-name">Clássico</strong>
+              <span id="character-preview-caption"></span>
+            </div>
+          </section>
+          <aside class="character-inspector" aria-label="Aparência e movimentos">
+            <div class="character-panel-heading"><span class="character-section-heading">02 / VISUAL NO JOGO</span></div>
+            <div class="character-world-panel">
+              <canvas id="character-world-preview" width="192" height="128" aria-label="Prévia do personagem no mapa, usando o sprite real"></canvas>
+              <span class="character-world-caption">VISUAL DURANTE A EXPLORAÇÃO</span>
+            </div>
+            <div class="character-description" aria-live="polite">
+              <span>APARÊNCIA ESCOLHIDA</span>
+              <strong id="character-model-detail">Boné vermelho • traje original</strong>
+            </div>
+            <div class="character-rotation-label">03 / DIREÇÃO DA PRÉVIA</div>
+            <div class="character-directions" aria-label="Direção da prévia">
+              <button class="menu-button" type="button" data-character-direction="up" aria-pressed="false">COSTAS</button>
+              <button class="menu-button" type="button" data-character-direction="down" aria-pressed="true">FRENTE</button>
+              <button class="menu-button" type="button" data-character-direction="left" aria-pressed="false">ESQUERDA</button>
+              <button class="menu-button" type="button" data-character-direction="right" aria-pressed="false">DIREITA</button>
+            </div>
+            <button class="menu-button character-motion" type="button" id="character-play">PAUSAR ANIMAÇÃO</button>
+          </aside>
+        </div>
+        <footer class="character-footer">
+          <button class="menu-button" type="button" id="character-back">VOLTAR</button>
+          <p id="character-message" role="status">Os modelos possuem animações completas e não usam armas.</p>
+          <button class="menu-button" type="button" id="character-confirm">CONFIRMAR PERSONAGEM</button>
+        </footer>
+      </div>
+    </section>
+    <div id="dsmon-battle-transition" class="dsmon-battle-transition" aria-hidden="true"></div>
+  </main>
+  <script src="js/responsive-viewport.js"></script>
+  <!-- Ordem importante: menu, saves, quiz, batalha. -->
+  <script src="js/audio-catalog.js"></script>
+  <script src="js/audio-director.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/educational-questions.js"></script>
+  <script src="js/quiz-bank.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/character-creator.js"></script>
+  <script src="js/capture-animation.js"></script>
+  <script src="js/progression-core.js"></script>
+  <script src="js/biome-catalog.js"></script>
+  <script src="js/elemental-types.js"></script>
+  <script src="js/elemental-guide.js"></script>
+  <script src="js/combat-balance.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/world-integration.js"></script>
+</body>
+</html>

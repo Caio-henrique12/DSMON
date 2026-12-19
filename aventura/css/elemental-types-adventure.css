@@ -1,0 +1,22 @@
+/* Janela compacta no canvas 480x320; acompanha a escala do jogo. */
+#adventure-type-guide-button{position:absolute;z-index:55;right:12px;top:8px;padding:5px 8px;font:700 9px/1.3 system-ui,sans-serif;box-shadow:0 2px 0 #0009}
+#adventure-type-guide-button.hidden{display:none!important}
+#adventure-type-guide{position:absolute;z-index:200;left:12px;right:12px;top:35px;width:auto;max-height:255px;padding:8px;box-shadow:0 5px 16px #000b;border-radius:5px;font-size:10px}
+#adventure-type-guide .elemental-guide-top strong{font-size:11px}
+#adventure-type-guide .elemental-guide-top{margin:0}
+#adventure-type-guide .elemental-guide-close{padding:3px 7px;font-size:9px}
+#adventure-type-guide .elemental-intro,#adventure-type-guide .elemental-legend,#adventure-type-guide .elemental-note{font-size:9px;margin:5px 0}
+#adventure-type-guide .elemental-chart{min-width:390px;font-size:9px;border-spacing:2px}
+#adventure-type-guide .elemental-chart th,#adventure-type-guide .elemental-chart td{padding:4px 2px}
+#adventure-type-guide .elemental-chart th span{font-size:8px}
+#screen .ib-name .dsmon-type-badge{font:700 8px/1.2 system-ui,sans-serif;padding:1px 4px;color:#40405a;border-color:#9f9ab1;background:#ede7ff}
+#screen .info-box .ib-name{display:flex;align-items:center;gap:5px;white-space:nowrap}
+#screen .info-box .ib-name .dsmon-type-badge{flex-shrink:0}
+#screen #move-panel{width:auto!important;min-width:205px;max-width:325px;line-height:1.45;white-space:normal;font-size:12px}
+#screen #move-panel.strong{color:#21623a}
+#screen #move-panel.weak{color:#a13644}
+#adventure-type-feedback{position:absolute;pointer-events:none;z-index:70;top:143px;left:50%;width:max-content;max-width:85%;transform:translateX(-50%);padding:4px 8px;border:2px solid #654ba1;border-radius:7px;box-shadow:0 2px 0 #222a;background:#141a2ee8;color:white;font:bold 11px/1.5 system-ui,sans-serif;text-align:center;opacity:0}
+#adventure-type-feedback.show{animation:adventure-elemental-flash 1.2s ease-out forwards}
+#adventure-type-feedback.strong{color:#a4ffbf;border-color:#59cfa3}
+#adventure-type-feedback.weak{color:#ffc0cb;border-color:#b76f84}
+@keyframes adventure-elemental-flash{0%{opacity:0;transform:translate(-50%,8px) scale(.8)}18%,75%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-6px) scale(1)}}

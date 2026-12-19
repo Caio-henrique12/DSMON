@@ -1,0 +1,4032 @@
+:root {
+  --font-pixel: "Press Start 2P", "Trebuchet MS", Verdana, sans-serif;
+
+  --white: #fff9e8;
+  --yellow: #ffd800;
+  --orange: #ff9f1c;
+  --cyan: #8ee8ff;
+  --dark: #070716;
+
+  --shadow-black:
+    -3px -3px 0 #000,
+    0px -3px 0 #000,
+    3px -3px 0 #000,
+    -3px 0px 0 #000,
+    3px 0px 0 #000,
+    -3px 3px 0 #000,
+    0px 3px 0 #000,
+    3px 3px 0 #000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #03030d;
+  color: var(--white);
+  font-family: var(--font-pixel);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.game-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.game-screen.screen-shake-now {
+  animation: screenShake 180ms ease;
+}
+
+.game-screen.quality-low .aurora {
+  opacity: 0.18;
+  filter: blur(10px);
+}
+
+.game-screen.quality-low #particlesCanvas {
+  opacity: 0.42;
+}
+
+.game-screen.quality-medium #particlesCanvas {
+  opacity: 0.82;
+}
+
+.game-screen.quality-high .aurora {
+  opacity: 0.72;
+}
+
+.game-screen.quality-high #particlesCanvas {
+  opacity: 1;
+}
+
+.background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -6;
+  pointer-events: none;
+}
+
+.background-darkness {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.22);
+  z-index: -5;
+  pointer-events: none;
+  transition: background 180ms ease;
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.08) 42%, rgba(0, 0, 0, 0.62) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.46));
+  z-index: -4;
+  pointer-events: none;
+}
+
+.aurora {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 130%;
+  height: 70%;
+  background:
+    radial-gradient(ellipse at 30% 40%, rgba(86, 191, 255, 0.14), transparent 35%),
+    radial-gradient(ellipse at 60% 50%, rgba(193, 87, 255, 0.14), transparent 38%),
+    radial-gradient(ellipse at 80% 30%, rgba(0, 255, 210, 0.08), transparent 30%);
+  filter: blur(16px);
+  opacity: 0.55;
+  animation: auroraMove 16s ease-in-out infinite alternate;
+  z-index: -3;
+  pointer-events: none;
+}
+
+#particlesCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.press-screen,
+.menu-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.press-screen {
+  opacity: 1;
+  transition:
+    opacity 900ms ease,
+    filter 900ms ease,
+    transform 900ms ease;
+}
+
+.press-screen.fade-out {
+  opacity: 0;
+  filter: blur(4px);
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+.press-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(760px, calc(100vw - 28px));
+  padding: 12px 18px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  background: rgba(145, 226, 255, 0.34);
+  border: 4px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.18),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.08),
+    0 0 22px rgba(145, 226, 255, 0.22);
+  backdrop-filter: blur(4px);
+}
+
+.press-text {
+  display: inline-block;
+  color: var(--white);
+  font-size: clamp(14px, 2.4vw, 24px);
+  line-height: 1.5;
+  text-shadow: var(--shadow-black);
+  animation: blink 1.15s infinite;
+}
+
+/* MENU */
+.menu-screen {
+  grid-template-rows: 1fr auto 1fr;
+  padding: 38px 20px 28px;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(22px) scale(0.98);
+  transition:
+    opacity 900ms ease,
+    filter 900ms ease,
+    transform 900ms ease;
+}
+
+.menu-screen.menu-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.game-logo {
+  align-self: end;
+  text-align: center;
+  margin-bottom: 18px;
+  opacity: 0;
+  transform: translateY(-44px) scale(0.94);
+  filter: blur(5px);
+  transition:
+    opacity 760ms ease,
+    transform 860ms cubic-bezier(0.18, 0.9, 0.24, 1.18),
+    filter 760ms ease;
+}
+
+.menu-screen.menu-visible .game-logo {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.menu-screen.menu-visible .game-logo.logo-animation-enabled {
+  animation: logoFloat 3.5s ease-in-out 950ms infinite;
+}
+
+.logo-image {
+  display: block;
+  width: min(260px, 48vw);
+  height: auto;
+  margin: 0 auto 8px;
+  filter:
+    drop-shadow(0 6px 0 rgba(0, 0, 0, 0.25)) drop-shadow(0 0 14px rgba(80, 180, 255, 0.35));
+  pointer-events: none;
+}
+
+.game-logo p {
+  margin-top: 8px;
+  font-size: clamp(9px, 1.2vw, 13px);
+  color: var(--white);
+  text-shadow: var(--shadow-black);
+}
+
+.main-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.7vh, 18px);
+}
+
+.menu-button {
+  position: relative;
+  width: fit-content;
+  min-width: 0;
+  max-width: max-content;
+  padding: 0 6px;
+  border: none;
+  background: transparent;
+  color: var(--white);
+  cursor: pointer;
+  font-size: clamp(13px, 2.2vw, 26px);
+  line-height: 1.2;
+  text-align: center;
+  text-shadow: var(--shadow-black);
+  opacity: 0;
+  transform: translateY(24px) scale(0.94);
+  transition:
+    opacity 560ms ease,
+    transform 560ms cubic-bezier(0.18, 0.9, 0.24, 1.18),
+    filter 160ms ease;
+}
+
+.menu-screen.menu-visible .menu-button {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(1) {
+  transition-delay: 280ms;
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(2) {
+  transition-delay: 430ms;
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(3) {
+  transition-delay: 580ms;
+}
+
+.menu-screen.menu-visible .menu-button:nth-child(4) {
+  transition-delay: 730ms;
+}
+
+.menu-button:hover {
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.35));
+}
+
+
+.menu-button.selected,
+.menu-button.is-selected,
+.main-menu .menu-button.selected,
+.main-menu .menu-button.is-selected {
+  color: var(--yellow) !important;
+  transform: scale(1.04) !important;
+  filter: drop-shadow(0 0 10px rgba(255, 226, 59, 0.52)) !important;
+  outline: none;
+}
+
+.menu-button:not(.selected):not(.is-selected) {
+  color: var(--white) !important;
+}
+
+.menu-button:focus-visible {
+  outline: none;
+}
+
+.menu-button.selected::before,
+.menu-button.is-selected::before {
+  content: "▶";
+  position: absolute;
+  left: -42px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.72em;
+  color: var(--yellow);
+  text-shadow: var(--shadow-black);
+  animation: arrowPulse 0.75s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.game-footer {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--white);
+  font-size: clamp(8px, 1.2vw, 13px);
+  text-shadow: var(--shadow-black);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 600ms ease 340ms,
+    transform 600ms ease 340ms;
+}
+
+.menu-screen.menu-visible .game-footer {
+  opacity: 0.92;
+  transform: translateY(0);
+}
+
+/* LOADING */
+.loading-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 40;
+  overflow: hidden;
+  background:
+    linear-gradient(to bottom, rgba(13, 24, 58, 0.96), rgba(20, 28, 72, 0.94) 35%, rgba(14, 12, 34, 0.97) 100%);
+  animation: loadingFadeIn 500ms ease forwards;
+}
+
+.loading-ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-wave {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.28;
+  animation: ambientDrift 10s ease-in-out infinite alternate;
+}
+
+.wave-1 {
+  width: 420px;
+  height: 420px;
+  top: -90px;
+  left: -80px;
+  background: rgba(68, 157, 255, 0.34);
+}
+
+.wave-2 {
+  width: 380px;
+  height: 380px;
+  right: -70px;
+  top: 25%;
+  background: rgba(170, 84, 255, 0.22);
+  animation-delay: 0.8s;
+}
+
+.wave-3 {
+  width: 480px;
+  height: 480px;
+  left: 30%;
+  bottom: -220px;
+  background: rgba(0, 255, 204, 0.16);
+  animation-delay: 1.4s;
+}
+
+.ambient-pixel {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #9edcff;
+  box-shadow: 0 0 10px rgba(158, 220, 255, 0.55);
+  animation: pixelFloat 5s ease-in-out infinite;
+}
+
+.px-1 {
+  top: 16%;
+  left: 18%;
+  animation-delay: 0s;
+}
+
+.px-2 {
+  top: 24%;
+  left: 72%;
+  animation-delay: 0.9s;
+}
+
+.px-3 {
+  top: 34%;
+  left: 60%;
+  animation-delay: 1.8s;
+}
+
+.px-4 {
+  top: 64%;
+  left: 20%;
+  animation-delay: 0.6s;
+}
+
+.px-5 {
+  top: 72%;
+  left: 78%;
+  animation-delay: 1.1s;
+}
+
+.px-6 {
+  top: 52%;
+  left: 10%;
+  animation-delay: 2s;
+}
+
+.px-7 {
+  top: 18%;
+  left: 48%;
+  animation-delay: 1.3s;
+}
+
+.px-8 {
+  top: 66%;
+  left: 56%;
+  animation-delay: 2.4s;
+}
+
+.ambient-rune {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 3px solid rgba(255, 216, 0, 0.28);
+  transform: rotate(45deg);
+  box-shadow:
+    0 0 18px rgba(255, 216, 0, 0.18),
+    inset 0 0 12px rgba(255, 216, 0, 0.12);
+  animation: runePulse 3.2s ease-in-out infinite;
+}
+
+.rune-1 {
+  top: 20%;
+  right: 18%;
+}
+
+.rune-2 {
+  bottom: 18%;
+  left: 16%;
+  animation-delay: 1s;
+}
+
+.rune-3 {
+  bottom: 24%;
+  right: 24%;
+  animation-delay: 1.8s;
+}
+
+.loading-card,
+.ready-card {
+  position: relative;
+  width: min(760px, 92vw);
+  padding: 30px 24px 26px;
+  text-align: center;
+  border: 4px solid rgba(255, 255, 255, 0.45);
+  border-radius: 18px;
+  background:
+    linear-gradient(to bottom, rgba(18, 24, 54, 0.94), rgba(11, 15, 34, 0.96));
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.68),
+    inset 0 0 0 4px rgba(255, 255, 255, 0.06),
+    inset 0 0 30px rgba(89, 161, 255, 0.10);
+  overflow: hidden;
+}
+
+
+
+.loading-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 4px solid rgba(255, 216, 0, 0.38);
+}
+
+.corner-tl {
+  top: 10px;
+  left: 10px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.corner-tr {
+  top: 10px;
+  right: 10px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-bl {
+  bottom: 10px;
+  left: 10px;
+  border-right: none;
+  border-top: none;
+}
+
+.corner-br {
+  bottom: 10px;
+  right: 10px;
+  border-left: none;
+  border-top: none;
+}
+
+.loading-logo,
+.ready-logo {
+  display: block;
+  width: min(220px, 52vw);
+  height: auto;
+  margin: 0 auto 14px;
+  filter:
+    drop-shadow(0 6px 0 rgba(0, 0, 0, 0.28)) drop-shadow(0 0 18px rgba(80, 180, 255, 0.38));
+  animation: loadingLogoFloat 2.8s ease-in-out infinite;
+}
+
+.loading-emblem {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+}
+
+.emblem-ring {
+  position: absolute;
+  inset: 8px;
+  border: 4px solid rgba(145, 220, 255, 0.45);
+  transform: rotate(45deg);
+  animation: emblemSpin 6s linear infinite;
+}
+
+.emblem-core {
+  position: absolute;
+  inset: 24px;
+  background: linear-gradient(135deg, #ffd800, #ff9f1c);
+  box-shadow:
+    0 0 18px rgba(255, 200, 50, 0.55),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.16);
+  transform: rotate(45deg);
+  animation: emblemPulse 1.8s ease-in-out infinite;
+}
+
+.emblem-dot {
+  position: absolute;
+  inset: 34px;
+  background: #fff7ad;
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(255, 247, 173, 0.65);
+}
+
+.loading-title {
+  color: #91dcff;
+  font-size: clamp(10px, 1.4vw, 14px);
+  text-shadow: var(--shadow-black);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.loading-divider,
+.ready-divider {
+  width: min(420px, 72vw);
+  height: 4px;
+  margin: 0 auto 16px;
+  background: linear-gradient(to right, transparent, rgba(255, 216, 0, 0.8), transparent);
+  border-radius: 999px;
+  opacity: 0.9;
+}
+
+.loading-text {
+  color: var(--yellow);
+  font-size: clamp(12px, 2vw, 18px);
+  line-height: 1.6;
+  text-shadow: var(--shadow-black);
+  margin-bottom: 18px;
+  min-height: 32px;
+}
+
+.loading-dots::after {
+  content: "";
+  display: inline-block;
+  width: 1.8em;
+  text-align: left;
+  animation: dotsAnim 1.25s steps(4, end) infinite;
+}
+
+.loading-bar-frame {
+  width: min(560px, 84vw);
+  margin: 0 auto;
+  padding: 5px;
+  border: 3px solid rgba(255, 255, 255, 0.74);
+  border-radius: 10px;
+  background: rgba(6, 10, 24, 0.85);
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.72),
+    0 6px 0 rgba(0, 0, 0, 0.28);
+}
+
+.loading-bar {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 6px;
+  background:
+    linear-gradient(to bottom, rgba(20, 28, 40, 0.95), rgba(7, 10, 20, 0.95));
+}
+
+.loading-progress {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  height: 100%;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(45deg,
+      #ffd800 0 10px,
+      #ffbb00 10px 20px,
+      #ff9f1c 20px 30px,
+      #ffd84a 30px 40px);
+  box-shadow:
+    0 0 12px rgba(255, 216, 0, 0.8),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.16);
+  transition: width 200ms linear;
+  animation: progressPattern 1.6s linear infinite;
+}
+
+.loading-shine {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.22) 48%, transparent 52%);
+  transform: translateX(-120%);
+  animation: shineMove 2.2s linear infinite;
+  pointer-events: none;
+}
+
+.loading-meta {
+  width: min(560px, 84vw);
+  margin: 12px auto 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.loading-phase,
+.loading-percent {
+  color: var(--yellow);
+  text-shadow: var(--shadow-black);
+  font-size: clamp(8px, 1.2vw, 13px);
+}
+
+.loading-tip {
+  margin-top: 16px;
+  min-height: 38px;
+  color: var(--white);
+  font-size: clamp(8px, 1.2vw, 12px);
+  line-height: 1.7;
+  text-shadow: var(--shadow-black);
+  opacity: 0.95;
+}
+
+.ready-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 45;
+  padding: 22px;
+  background:
+    radial-gradient(circle at center, rgba(80, 160, 255, 0.18), rgba(0, 0, 0, 0.58)),
+    rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(4px);
+  animation: readyFadeIn 600ms ease forwards;
+}
+
+.ready-card h1 {
+  color: var(--yellow);
+  font-size: clamp(16px, 2.6vw, 30px);
+  line-height: 1.5;
+  text-shadow: var(--shadow-black);
+}
+
+.ready-card p,
+.confirm-text {
+  margin-top: 12px;
+  color: var(--white);
+  font-size: clamp(8px, 1.1vw, 12px);
+  line-height: 1.8;
+  text-shadow: var(--shadow-black);
+}
+
+.ready-press {
+  display: inline-block;
+  color: var(--white);
+  font-size: clamp(8px, 1.1vw, 12px);
+  line-height: 1.8;
+  text-shadow: var(--shadow-black);
+  animation: blink 1.15s infinite;
+}
+
+.ready-back-button {
+  margin-top: 24px;
+}
+
+/* PAINÉIS */
+.panel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background:
+    radial-gradient(circle at center, rgba(50, 90, 180, 0.16), rgba(0, 0, 0, 0.58)),
+    rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(5px);
+  z-index: 10;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.panel.panel-open {
+  animation: panelOverlayIn 260ms ease forwards;
+}
+
+.panel.panel-open .panel-card-pixel {
+  animation: panelCardIn 360ms cubic-bezier(.2, 1.2, .4, 1) forwards;
+}
+
+.panel-card {
+  width: min(920px, 96vw);
+  max-height: calc(100vh - 24px);
+  padding: clamp(14px, 2vw, 22px);
+  border-radius: 20px;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 216, 0, 0.8) rgba(255, 255, 255, 0.08);
+}
+
+.confirm-card {
+  width: min(620px, 92vw);
+}
+
+.confirm-box {
+  text-align: center;
+}
+
+.confirm-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.confirm-no-button {
+  background:
+    linear-gradient(to bottom, rgba(142, 232, 255, 0.95), rgba(54, 142, 255, 0.85)) !important;
+}
+
+
+/* =========================================================
+   SELEÇÃO DE SAVE - ATÉ 3 ARQUIVOS
+   ========================================================= */
+.save-select-card {
+  width: min(760px, 94vw);
+}
+
+.save-slots-list {
+  display: grid;
+  gap: 10px;
+  width: min(640px, 100%);
+  margin: 0 auto;
+}
+
+.save-slot {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 86px;
+  padding: 12px 14px;
+  border: 3px solid rgba(255, 255, 255, 0.26);
+  border-radius: 12px;
+  background:
+    linear-gradient(to bottom, rgba(16, 38, 68, 0.95), rgba(7, 20, 42, 0.98));
+  color: var(--white);
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    filter 120ms ease;
+}
+
+.save-slot:hover {
+  transform: translateX(3px);
+  border-color: rgba(142, 232, 255, 0.78);
+  filter: brightness(1.08);
+}
+
+.save-slot.selected {
+  transform: translateX(6px);
+  border-color: rgba(255, 216, 0, 0.98);
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.34),
+    0 0 18px rgba(255, 216, 0, 0.24),
+    inset 0 0 0 2px rgba(255, 216, 0, 0.16),
+    inset 0 2px 0 rgba(255, 255, 255, 0.09);
+}
+
+.save-slot.empty {
+  border-style: dashed;
+  background:
+    linear-gradient(to bottom, rgba(14, 25, 48, 0.78), rgba(6, 14, 30, 0.9));
+  opacity: 0.92;
+}
+
+.save-slot-number {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 3px solid rgba(142, 232, 255, 0.38);
+  background: rgba(0, 0, 0, 0.28);
+  color: var(--cyan);
+  font-size: 10px;
+  line-height: 1.3;
+  text-shadow: var(--shadow-black);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.16);
+}
+
+.save-slot.selected .save-slot-number {
+  border-color: rgba(255, 216, 0, 0.88);
+  color: var(--yellow);
+}
+
+.save-slot-main {
+  min-width: 0;
+}
+
+.save-slot-title {
+  display: block;
+  color: var(--yellow);
+  font-size: clamp(8px, 0.95vw, 11px);
+  line-height: 1.5;
+  text-shadow: var(--shadow-black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.save-slot.empty .save-slot-title {
+  color: var(--cyan);
+}
+
+.save-slot-line {
+  display: block;
+  margin-top: 5px;
+  color: var(--white);
+  font-size: clamp(6px, 0.74vw, 8px);
+  line-height: 1.7;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 1px 1px 0 #000;
+}
+
+.save-slot-time {
+  display: block;
+  margin-top: 3px;
+  color: #b8cff3;
+  font-size: clamp(5px, 0.68vw, 7px);
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.save-slot-status {
+  min-width: 94px;
+  padding: 8px 7px;
+  border: 2px solid rgba(255, 255, 255, 0.17);
+  background: rgba(0, 0, 0, 0.22);
+  color: var(--cyan);
+  text-align: center;
+  font-size: clamp(6px, 0.78vw, 8px);
+  line-height: 1.5;
+  text-shadow: var(--shadow-black);
+}
+
+.save-slot.selected .save-slot-status {
+  border-color: rgba(255, 216, 0, 0.4);
+  color: var(--yellow);
+}
+
+.save-slot.empty .save-slot-status {
+  color: #d7e3ff;
+  opacity: 0.76;
+}
+
+.save-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: min(640px, 100%);
+  margin: 14px auto 0;
+}
+
+.save-actions .panel-button {
+  margin: 0;
+  width: 100%;
+}
+
+.save-action-primary {
+  background:
+    linear-gradient(to bottom, rgba(255, 216, 0, 0.98), rgba(255, 163, 25, 0.94));
+}
+
+.save-action-secondary {
+  background:
+    linear-gradient(to bottom, rgba(142, 232, 255, 0.98), rgba(54, 142, 255, 0.86));
+}
+
+.save-action-delete {
+  background:
+    linear-gradient(to bottom, rgba(255, 105, 105, 0.98), rgba(176, 35, 55, 0.9));
+  color: #fff;
+}
+
+.save-actions .panel-button:disabled {
+  opacity: 0.34;
+  filter: grayscale(0.72);
+  cursor: default;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.save-select-hint {
+  width: min(640px, 100%);
+  margin: 12px auto 0;
+  min-height: 18px;
+  color: #c7d7ff;
+  text-align: center;
+  font-size: clamp(6px, 0.78vw, 8px);
+  line-height: 1.7;
+  text-shadow: 1px 1px 0 #000;
+}
+
+@media (max-width: 700px) {
+  .save-slot {
+    grid-template-columns: 46px 1fr;
+    gap: 10px;
+    min-height: 78px;
+  }
+
+  .save-slot-number {
+    width: 44px;
+    height: 44px;
+    font-size: 8px;
+  }
+
+  .save-slot-status {
+    grid-column: 2;
+    justify-self: start;
+    min-width: 0;
+    padding: 5px 7px;
+    font-size: 6px;
+  }
+
+  .save-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-card-pixel {
+  border: 4px solid rgba(255, 255, 255, 0.52);
+  background:
+    linear-gradient(to bottom, rgba(18, 26, 58, 0.95), rgba(10, 14, 34, 0.96));
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 4px rgba(142, 232, 255, 0.08),
+    inset 0 0 28px rgba(120, 200, 255, 0.08);
+}
+
+.panel-header {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.panel-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 7px 12px;
+  border: 3px solid rgba(255, 255, 255, 0.28);
+  border-radius: 10px;
+  background: rgba(142, 232, 255, 0.12);
+  color: var(--cyan);
+  font-size: clamp(7px, 0.85vw, 10px);
+  text-shadow: var(--shadow-black);
+}
+
+.panel-card h2 {
+  color: var(--yellow);
+  font-size: clamp(18px, 2.4vw, 30px);
+  text-align: center;
+  text-shadow: var(--shadow-black);
+  margin-bottom: 8px;
+}
+
+.panel-subtitle {
+  color: var(--white);
+  font-size: clamp(7px, 0.9vw, 10px);
+  line-height: 1.6;
+  text-shadow: var(--shadow-black);
+  opacity: 0.92;
+}
+
+.panel-divider {
+  width: min(420px, 82%);
+  height: 4px;
+  margin: 14px auto 16px;
+  border-radius: 999px;
+  background: linear-gradient(to right,
+      transparent,
+      rgba(255, 216, 0, 0.95),
+      rgba(142, 232, 255, 0.95),
+      transparent);
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.option-box,
+.credits-box,
+.extras-box {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 3px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background:
+    linear-gradient(to bottom, rgba(25, 36, 78, 0.72), rgba(11, 16, 40, 0.84));
+}
+
+.option-title-row,
+.credits-title-row,
+.extras-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.option-title {
+  color: var(--yellow);
+  font-size: clamp(9px, 1.1vw, 13px);
+  text-shadow: var(--shadow-black);
+}
+
+.option-icon {
+  color: var(--cyan);
+  font-size: clamp(11px, 1.3vw, 15px);
+  text-shadow: var(--shadow-black);
+}
+
+.option-row {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.option-row:last-child {
+  margin-bottom: 0;
+}
+
+.option-row-pixel {
+  padding: 11px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.option-label {
+  color: var(--white);
+  font-size: clamp(8px, 1vw, 11px);
+  line-height: 1.4;
+  text-shadow: var(--shadow-black);
+}
+
+.option-hint {
+  color: #c7d7ff;
+  font-size: clamp(6px, 0.78vw, 8px);
+  line-height: 1.6;
+  text-shadow: 1px 1px 0 #000;
+  opacity: 0.92;
+}
+
+.checkbox-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option-row input[type="range"] {
+  width: 100%;
+  accent-color: var(--yellow);
+  cursor: pointer;
+}
+
+.option-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--yellow);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.quality-button-group {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 6px;
+  border: 3px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  background:
+    linear-gradient(to bottom, rgba(5, 12, 34, 0.72), rgba(15, 28, 68, 0.72)),
+    radial-gradient(circle at top, rgba(142, 232, 255, 0.16), transparent 62%);
+  box-shadow:
+    inset 0 0 0 2px rgba(0, 0, 0, 0.22),
+    0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.quality-button {
+  min-height: 42px;
+  padding: 10px 8px;
+  border: 3px solid rgba(255, 255, 255, 0.24);
+  border-radius: 10px;
+  background:
+    linear-gradient(to bottom, rgba(19, 33, 78, 0.96), rgba(9, 18, 46, 0.96));
+  color: var(--white);
+  font-size: clamp(6px, 0.82vw, 9px);
+  line-height: 1.2;
+  text-shadow: var(--shadow-black);
+  cursor: pointer;
+  box-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.34),
+    inset 0 3px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    transform 140ms ease,
+    filter 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.quality-button:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 8px rgba(142, 232, 255, 0.32));
+}
+
+.quality-button.is-active {
+  border-color: rgba(255, 216, 0, 0.95);
+  background:
+    linear-gradient(to bottom, rgba(255, 232, 82, 0.98), rgba(255, 158, 26, 0.95));
+  color: #171000;
+  text-shadow:
+    1px 1px 0 rgba(255, 255, 255, 0.48),
+    0 0 8px rgba(255, 216, 0, 0.42);
+  transform: translateY(-3px);
+  box-shadow:
+    0 6px 0 rgba(92, 49, 0, 0.62),
+    0 0 18px rgba(255, 216, 0, 0.34),
+    inset 0 3px 0 rgba(255, 255, 255, 0.32);
+}
+
+.small-option-button {
+  width: fit-content;
+  padding: 10px 14px;
+  border: 3px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  background:
+    linear-gradient(to bottom, rgba(142, 232, 255, 0.95), rgba(54, 142, 255, 0.85));
+  color: #06112a;
+  font-size: clamp(7px, 0.9vw, 10px);
+  cursor: pointer;
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.32),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.credits-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.credits-item,
+.extras-info-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.credits-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.panel-open .credit-animate {
+  animation: creditItemIn 520ms ease forwards;
+}
+
+.credit-animate {
+  opacity: 0;
+  transform: translateX(-24px);
+}
+
+.credit-delay-1 {
+  animation-delay: 140ms !important;
+}
+
+.credit-delay-2 {
+  animation-delay: 360ms !important;
+}
+
+.credit-delay-3 {
+  animation-delay: 580ms !important;
+}
+
+.credit-delay-4 {
+  animation-delay: 800ms !important;
+}
+
+.credit-delay-5 {
+  animation-delay: 1020ms !important;
+}
+
+.credit-delay-6 {
+  animation-delay: 1240ms !important;
+}
+
+.credits-role,
+.extras-label {
+  color: var(--yellow);
+  font-size: clamp(7px, 0.9vw, 10px);
+  text-shadow: var(--shadow-black);
+  white-space: nowrap;
+}
+
+.credits-name,
+.extras-value {
+  color: var(--white);
+  font-size: clamp(7px, 0.9vw, 10px);
+  line-height: 1.6;
+  text-shadow: var(--shadow-black);
+}
+
+.credits-footer-text {
+  margin: 8px 0 0;
+  color: #c7d7ff;
+  font-size: clamp(7px, 0.95vw, 9px);
+  line-height: 1.8;
+  text-align: center;
+  text-shadow: 1px 1px 0 #000;
+  opacity: 0.94;
+}
+
+.panel-button {
+  display: block;
+  margin: 12px auto 0;
+  cursor: pointer;
+}
+
+.panel-button-pixel {
+  padding: 12px 22px;
+  border: 3px solid #fff;
+  border-radius: 12px;
+  background:
+    linear-gradient(to bottom, rgba(255, 216, 0, 0.98), rgba(255, 163, 25, 0.94));
+  color: #211700;
+  font-size: clamp(8px, 0.9vw, 11px);
+  box-shadow:
+    0 6px 0 rgba(0, 0, 0, 0.35),
+    0 0 16px rgba(255, 216, 0, 0.14),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.12);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ANIMAÇÕES */
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.58;
+    transform: translateY(2px);
+  }
+}
+
+@keyframes auroraMove {
+  from {
+    transform: translateX(-2%) translateY(0);
+    opacity: 0.45;
+  }
+
+  to {
+    transform: translateX(4%) translateY(8%);
+    opacity: 0.65;
+  }
+}
+
+@keyframes logoFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.2deg);
+  }
+
+  50% {
+    transform: translateY(-7px) rotate(0.2deg);
+  }
+}
+
+@keyframes screenShake {
+
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-3px, 2px);
+  }
+
+  40% {
+    transform: translate(3px, -2px);
+  }
+
+  60% {
+    transform: translate(-2px, -1px);
+  }
+
+  80% {
+    transform: translate(2px, 1px);
+  }
+}
+
+@keyframes arrowPulse {
+  from {
+    transform: translate(-5px, -50%);
+  }
+
+  to {
+    transform: translate(2px, -50%);
+  }
+}
+
+@keyframes loadingFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes loadingLogoFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ambientDrift {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  100% {
+    transform: translate(-12px, 16px) scale(0.98);
+  }
+}
+
+@keyframes pixelFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.45;
+  }
+
+  50% {
+    transform: translateY(-12px) scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes runePulse {
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: rotate(45deg) scale(1);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: rotate(45deg) scale(1.14);
+  }
+}
+
+@keyframes emblemSpin {
+  from {
+    transform: rotate(45deg);
+  }
+
+  to {
+    transform: rotate(405deg);
+  }
+}
+
+@keyframes emblemPulse {
+
+  0%,
+  100% {
+    transform: rotate(45deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(45deg) scale(1.14);
+  }
+}
+
+@keyframes progressPattern {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 40px 0;
+  }
+}
+
+@keyframes shineMove {
+  from {
+    transform: translateX(-120%);
+  }
+
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes dotsAnim {
+  0% {
+    content: "";
+  }
+
+  25% {
+    content: ".";
+  }
+
+  50% {
+    content: "..";
+  }
+
+  75% {
+    content: "...";
+  }
+
+  100% {
+    content: "";
+  }
+}
+
+@keyframes panelOverlayIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes panelCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.9);
+    filter: blur(5px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes creditItemIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-24px) scale(0.96);
+    filter: blur(3px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes readyFadeIn {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-card {
+    width: min(700px, 96vw);
+  }
+}
+
+@media (max-width: 650px) {
+
+  .menu-button.selected::before,
+  .menu-button.is-selected::before {
+    left: -30px;
+  }
+
+  .game-footer {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .panel-card {
+    width: 96vw;
+    max-height: calc(100vh - 16px);
+    padding: 14px 10px;
+  }
+
+  .credits-item,
+  .extras-info-card {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Bloqueia seleção/cópia visual dos textos do jogo */
+html,
+body,
+body * {
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+
+img,
+video {
+  -webkit-user-drag: none !important;
+  user-drag: none !important;
+}
+
+/* =========================================================
+   DSMON - JOGO INTEGRADO (SELEÇÃO / ARENA / BATALHA)
+   ========================================================= */
+/* =========================================================
+   DSMON - TELA DE SELEÇÃO
+   Visual alinhado ao menu inicial: vídeo visível, pixel art,
+   amarelo da logo, branco e detalhes em ciano.
+   ========================================================= */
+.dsmon-world-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  overflow: auto;
+  background:
+    radial-gradient(circle at 50% 8%, rgba(255, 216, 0, .08), transparent 26%),
+    radial-gradient(circle at 12% 65%, rgba(86, 191, 255, .13), transparent 28%),
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .08) 3px 4px),
+    rgba(3, 3, 13, .48);
+  backdrop-filter: blur(1.5px);
+  color: var(--white);
+}
+
+.dsmon-game-shell {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.dsmon-step {
+  display: none;
+  width: min(1120px, 96vw);
+  min-height: min(760px, 94vh);
+  position: relative;
+  padding: clamp(20px, 3vw, 38px);
+  border: 3px solid rgba(255, 216, 0, .68);
+  background:
+    linear-gradient(180deg, rgba(9, 12, 29, .82), rgba(4, 7, 18, .74)),
+    radial-gradient(circle at 50% 0%, rgba(255, 216, 0, .07), transparent 32%);
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, .68),
+    0 0 30px rgba(255, 216, 0, .12),
+    0 0 55px rgba(80, 180, 255, .12),
+    inset 0 0 28px rgba(255, 255, 255, .025);
+  text-align: center;
+  overflow: hidden;
+}
+
+.dsmon-step::before,
+.dsmon-step::after {
+  content: "";
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+  opacity: .9;
+}
+
+.dsmon-step::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid var(--white);
+  border-left: 2px solid var(--white);
+}
+
+.dsmon-step::after {
+  right: 10px;
+  bottom: 10px;
+  border-right: 2px solid var(--yellow);
+  border-bottom: 2px solid var(--yellow);
+}
+
+.dsmon-step.active {
+  display: block;
+  animation: dsmonStepIn .35s ease both;
+}
+
+.dsmon-inner-logo {
+  display: block;
+  width: min(210px, 42vw);
+  height: auto;
+  margin: 0 auto 3px;
+  filter:
+    drop-shadow(0 5px 0 rgba(0, 0, 0, .42))
+    drop-shadow(0 0 15px rgba(80, 180, 255, .28))
+    drop-shadow(0 0 10px rgba(255, 216, 0, .14));
+}
+
+.dsmon-inner-logo.small {
+  width: min(170px, 36vw);
+}
+
+.dsmon-screen-kicker {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 6px 9px;
+  border-left: 2px solid var(--yellow);
+  border-right: 2px solid rgba(142, 232, 255, .7);
+  color: rgba(255, 249, 232, .76);
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, .85vw, 9px);
+  letter-spacing: .5px;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.dsmon-step-title {
+  margin-top: 10px;
+  color: var(--yellow);
+  font-family: var(--font-pixel);
+  font-size: clamp(15px, 2.35vw, 27px);
+  line-height: 1.45;
+  text-shadow: var(--shadow-black), 0 0 12px rgba(255, 216, 0, .22);
+}
+
+.dsmon-step-subtitle,
+.dsmon-hint {
+  margin: 9px auto 14px;
+  color: rgba(255, 249, 232, .82);
+  font-family: var(--font-pixel);
+  font-size: clamp(7px, .95vw, 10px);
+  line-height: 1.8;
+}
+
+.dsmon-cards-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 22px auto 16px;
+  width: min(990px, 100%);
+}
+
+.dsmon-card {
+  position: relative;
+  min-height: 310px;
+  padding: 12px 12px 10px;
+  border: 2px solid rgba(255, 249, 232, .46);
+  background:
+    linear-gradient(180deg, rgba(9, 16, 32, .80), rgba(2, 6, 16, .92)),
+    radial-gradient(circle at 50% 25%, rgba(80, 180, 255, .09), transparent 42%);
+  color: var(--white);
+  cursor: pointer;
+  transition:
+    transform .18s ease,
+    border-color .18s ease,
+    box-shadow .18s ease,
+    background .18s ease,
+    filter .18s ease;
+  box-shadow:
+    inset 0 0 22px rgba(255, 255, 255, .025),
+    0 7px 0 rgba(0, 0, 0, .34);
+  overflow: hidden;
+}
+
+.dsmon-card::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(142, 232, 255, .11);
+  pointer-events: none;
+}
+
+.dsmon-card:hover,
+.dsmon-card.selected {
+  transform: translateY(-5px) scale(1.015);
+  border-color: var(--yellow);
+  background:
+    linear-gradient(180deg, rgba(20, 18, 29, .84), rgba(4, 7, 17, .94)),
+    radial-gradient(circle at 50% 20%, rgba(255, 216, 0, .14), transparent 46%);
+  box-shadow:
+    0 0 0 2px rgba(255, 216, 0, .12),
+    0 0 22px rgba(255, 216, 0, .22),
+    0 10px 0 rgba(0, 0, 0, .36);
+}
+
+.dsmon-card.selected {
+  filter: saturate(1.08);
+}
+
+.dsmon-card.selected::after {
+  content: "▶ SELECIONADO";
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  right: auto;
+  padding: 5px 7px;
+  background: var(--yellow);
+  color: #070716;
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  text-shadow: none;
+  box-shadow: 2px 2px 0 rgba(0,0,0,.55);
+}
+
+.dsmon-card-index {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 3;
+  color: rgba(255, 249, 232, .34);
+  font-family: var(--font-pixel);
+  font-size: 9px;
+}
+
+.dsmon-card-topline {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 1px 4px 7px;
+  color: rgba(255, 249, 232, .48);
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  letter-spacing: .7px;
+}
+
+.dsmon-card-level {
+  color: var(--cyan);
+}
+
+.dsmon-card.selected .dsmon-card-level {
+  color: var(--yellow);
+}
+
+.dsmon-card-sprite-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 156px;
+  border-top: 1px solid rgba(142, 232, 255, .12);
+  border-bottom: 1px solid rgba(142, 232, 255, .12);
+  background:
+    linear-gradient(180deg, rgba(142, 232, 255, .035), transparent 48%, rgba(255, 216, 0, .025)),
+    repeating-linear-gradient(0deg, transparent 0 7px, rgba(255,255,255,.018) 7px 8px);
+  overflow: hidden;
+}
+
+.dsmon-card-scanline {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .04), transparent);
+  transform: translateY(-100%);
+  animation: dsmonCardScan 3.2s linear infinite;
+  pointer-events: none;
+}
+
+.dsmon-card-sprite {
+  display: block;
+  width: 175px;
+  height: 155px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin: 0 auto;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: 0;
+  filter: drop-shadow(0 10px 7px rgba(0, 0, 0, .42));
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+.dsmon-card:hover .dsmon-card-sprite,
+.dsmon-card.selected .dsmon-card-sprite {
+  transform: scale(1.055);
+  filter: drop-shadow(0 10px 8px rgba(0,0,0,.48)) drop-shadow(0 0 10px rgba(255,216,0,.16));
+}
+
+.dsmon-card-info {
+  position: relative;
+  z-index: 2;
+  padding: 8px 3px 0;
+}
+
+.dsmon-card h3 {
+  color: var(--white);
+  font-family: var(--font-pixel);
+  font-size: 12px;
+  margin: 0 0 8px;
+  text-shadow: 2px 2px 0 #000;
+}
+
+.dsmon-card p {
+  min-height: 36px;
+  margin-top: 7px;
+  font-size: 9px;
+  line-height: 1.55;
+  color: rgba(255, 249, 232, .66);
+}
+
+.dsmon-type {
+  display: inline-block;
+  margin-top: 0;
+  padding: 5px 7px;
+  border: 1px solid currentColor;
+  font-size: 7px;
+  font-family: var(--font-pixel);
+  text-shadow: 1px 1px 0 #000;
+}
+
+.dsmon-type.fire {
+  color: #ff6b2b;
+}
+
+.dsmon-type.water {
+  color: #29b6f6;
+}
+
+.dsmon-type.electric {
+  color: #ffe033;
+}
+
+.dsmon-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 9px;
+  padding-top: 7px;
+  border-top: 1px solid rgba(255, 249, 232, .11);
+  font-family: var(--font-pixel);
+  font-size: 7px;
+  color: rgba(255, 249, 232, .65);
+}
+
+.dsmon-card-stats span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.dsmon-card-stats b {
+  color: var(--cyan);
+  font-size: 6px;
+}
+
+.dsmon-card.selected .dsmon-card-stats b {
+  color: var(--yellow);
+}
+
+.dsmon-hint {
+  width: min(720px, 92%);
+  margin: 12px auto 2px;
+  padding: 9px 11px;
+  border-top: 1px solid rgba(255, 216, 0, .36);
+  border-bottom: 1px solid rgba(255, 216, 0, .16);
+  color: var(--white);
+  background: rgba(0, 0, 0, .16);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.dsmon-nav-row {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.dsmon-btn {
+  border: 2px solid var(--yellow);
+  padding: 11px 16px;
+  font-family: var(--font-pixel);
+  font-size: clamp(8px, 1vw, 11px);
+  line-height: 1.4;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+  box-shadow: 3px 3px 0 rgba(0,0,0,.55);
+}
+
+.dsmon-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.dsmon-btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.dsmon-btn-gold {
+  background: var(--yellow);
+  color: #08111e;
+}
+
+.dsmon-btn-outline {
+  background: rgba(7, 12, 24, .75);
+  color: var(--white);
+  border-color: rgba(142, 232, 255, .7);
+}
+
+@keyframes dsmonCardScan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+/* BATALHA */
+.battle-step {
+  padding: 0;
+  min-height: min(780px, 96vh);
+}
+
+.dsmon-arena-bg,
+.dsmon-arena-overlay {
+  position: absolute;
+  inset: 0;
+}
+
+.dsmon-arena-bg {
+  z-index: 0;
+  background: linear-gradient(#11304c, #0b1725 55%, #091017 55%);
+}
+
+.dsmon-arena-bg.fire {
+  background: radial-gradient(circle at 50% 76%, rgba(255, 120, 30, .62), transparent 34%), linear-gradient(#3c1420, #160b18 58%, #090609 58%);
+}
+
+.dsmon-arena-bg.water {
+  background: radial-gradient(circle at 50% 72%, rgba(41, 182, 246, .45), transparent 36%), linear-gradient(#0b3654, #071c32 58%, #06121d 58%);
+}
+
+.dsmon-arena-bg.electric {
+  background: radial-gradient(circle at 50% 25%, rgba(255, 224, 51, .28), transparent 28%), linear-gradient(#25314b, #101629 58%, #090c16 58%);
+}
+
+.dsmon-arena-overlay {
+  z-index: 1;
+  background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .08) 3px 4px), radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, .48));
+  pointer-events: none;
+}
+
+.dsmon-battle-content {
+  position: relative;
+  z-index: 2;
+  padding: 22px;
+  min-height: 100%;
+}
+
+.dsmon-battle-hud {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.dsmon-fighter-hud {
+  padding: 12px;
+  border: 3px solid #2a9de8;
+  background: rgba(3, 11, 26, .9);
+  text-align: left;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .28);
+}
+
+.dsmon-hud-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: #fff;
+  font-size: 10px;
+  margin-bottom: 9px;
+}
+
+.dsmon-hp-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 8px;
+  align-items: center;
+  font-size: 9px;
+}
+
+.dsmon-hp-bg {
+  height: 14px;
+  background: #101820;
+  border: 2px solid #597083;
+  overflow: hidden;
+}
+
+.dsmon-hp-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #39d353, #a6f25a);
+  transition: width .35s ease;
+}
+
+.dsmon-hp-fill.low {
+  background: linear-gradient(90deg, #ff4d4d, #ff9f43);
+}
+
+.dsmon-exp-bg {
+  height: 6px;
+  margin-top: 7px;
+  background: #101820;
+  overflow: hidden;
+}
+
+.dsmon-exp-fill {
+  height: 100%;
+  width: 0;
+  background: #29b6f6;
+  transition: width .35s ease;
+}
+
+.dsmon-exp-fill.enemy {
+  background: #b55cff;
+}
+
+.dsmon-vs {
+  color: #f5a800;
+  font-size: 18px;
+  text-shadow: 3px 3px 0 #000;
+}
+
+.dsmon-fighters {
+  min-height: 320px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 26px 9% 0;
+}
+
+.dsmon-fighter-wrap {
+  width: 250px;
+  position: relative;
+  text-align: center;
+}
+
+.dsmon-fighter-sprite {
+  width: min(256px, 30vw);
+  height: 256px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 14px 10px rgba(0, 0, 0, .36));
+  transition: transform .18s ease, filter .18s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.enemy-sprite {
+  transform: scaleX(-1);
+}
+
+.dsmon-fighter-wrap.hit .dsmon-fighter-sprite {
+  animation: dsmonHit .34s ease;
+}
+
+.dsmon-fighter-wrap.attack .dsmon-fighter-sprite {
+  animation: dsmonAttack .34s ease;
+}
+
+.dsmon-platform {
+  width: 82%;
+  height: 22px;
+  margin: -24px auto 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, .28), rgba(0, 0, 0, .10) 48%, transparent 72%);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.dsmon-log-wrap {
+  width: min(760px, 96%);
+  margin: 0 auto;
+}
+
+.dsmon-battle-log {
+  min-height: 64px;
+  padding: 10px 13px;
+  border: 2px solid #1a6eb5;
+  background: rgba(3, 11, 26, .88);
+  text-align: left;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.dsmon-matchup {
+  margin: 10px auto 4px;
+  font-size: 8px;
+  color: #8ee8ff;
+}
+
+.dsmon-turn {
+  margin: 8px 0 10px;
+  color: #ffe033;
+  font-size: 9px;
+}
+
+.dsmon-battle-skills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: min(760px, 96%);
+  margin: 0 auto;
+}
+
+.dsmon-skill {
+  position: relative;
+  padding: 12px;
+  border: 2px solid #2a9de8;
+  background: rgba(3, 11, 26, .92);
+  color: #fff;
+  font-family: "Press Start 2P", monospace;
+  font-size: 8px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.dsmon-skill:hover:not(:disabled) {
+  border-color: #f5a800;
+  color: #f5a800;
+}
+
+.dsmon-skill:disabled {
+  opacity: .42;
+  cursor: wait;
+}
+
+.battle-exit {
+  margin-top: 14px;
+}
+
+
+/* =========================================================
+   POPUPS DE EVOLUÇÃO E RESULTADO — UPDATE
+   ========================================================= */
+
+.dsmon-popup {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(255, 216, 0, .10), transparent 34%),
+    rgba(0, 0, 0, .78);
+  backdrop-filter: blur(3px);
+}
+
+.dsmon-popup.open {
+  display: grid;
+}
+
+.dsmon-popup-card {
+  position: relative;
+  width: min(760px, 94vw);
+  max-height: min(720px, 92vh);
+  overflow: auto;
+  padding: 28px 28px 24px;
+  border: 3px solid var(--yellow, #ffd800);
+  background:
+    linear-gradient(180deg, rgba(7, 22, 42, .985), rgba(3, 10, 22, .985));
+  box-shadow:
+    0 12px 0 rgba(0, 0, 0, .34),
+    0 0 0 1px rgba(142, 232, 255, .16),
+    0 0 40px rgba(245, 168, 0, .18);
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(142, 232, 255, .45) transparent;
+}
+
+.dsmon-popup-card::-webkit-scrollbar {
+  width: 7px;
+}
+
+.dsmon-popup-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dsmon-popup-card::-webkit-scrollbar-thumb {
+  background: rgba(142, 232, 255, .40);
+}
+
+.dsmon-popup-card h2 {
+  margin: 3px 0 8px;
+  color: var(--yellow, #ffd800);
+  font-size: clamp(16px, 2.7vw, 26px);
+  line-height: 1.45;
+  text-shadow: 3px 3px 0 #000, 0 0 14px rgba(255, 216, 0, .20);
+}
+
+.dsmon-popup-kicker {
+  color: rgba(142, 232, 255, .78);
+  font-size: 7px;
+  letter-spacing: 1.25px;
+  margin-bottom: 3px;
+}
+
+.dsmon-popup-card p,
+#res-stats {
+  margin: 10px 0;
+  font-size: 9px;
+  line-height: 1.8;
+}
+
+.evolution-subtitle {
+  max-width: 620px;
+  margin: 0 auto 12px !important;
+  color: rgba(255, 249, 232, .83);
+}
+
+.dsmon-evo-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 12px auto 14px;
+  max-width: 660px;
+}
+
+.dsmon-evo-stage {
+  min-width: 0;
+  padding: 10px 10px 12px;
+  border: 2px solid rgba(142, 232, 255, .34);
+  background: linear-gradient(180deg, rgba(142, 232, 255, .05), rgba(0, 0, 0, .16));
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, .18);
+}
+
+.dsmon-evo-stage.evolved {
+  border-color: rgba(255, 216, 0, .78);
+  background: linear-gradient(180deg, rgba(255, 216, 0, .09), rgba(0, 0, 0, .17));
+  box-shadow: inset 0 0 22px rgba(255, 216, 0, .06), 0 0 18px rgba(255, 216, 0, .08);
+}
+
+.dsmon-evo-label {
+  display: block;
+  color: rgba(255, 249, 232, .48);
+  font-size: 6px;
+  margin-bottom: 4px;
+}
+
+.dsmon-evo-stage strong {
+  display: block;
+  margin-top: 2px;
+  color: #fff;
+  font-size: 9px;
+}
+
+.dsmon-evo-row img {
+  width: min(185px, 28vw);
+  height: min(150px, 23vw);
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.dsmon-evo-arrow {
+  color: var(--yellow, #ffd800);
+  font-size: 28px;
+  text-shadow: 3px 3px 0 #000;
+}
+
+.dsmon-evo-level-line {
+  display: inline-block;
+  margin: 2px 0 12px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 216, 0, .42);
+  background: rgba(255, 216, 0, .055);
+  color: var(--yellow, #ffd800);
+  font-size: 8px;
+}
+
+.dsmon-evo-upgrades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 660px;
+  margin: 0 auto 12px;
+}
+
+.dsmon-upgrade-item {
+  padding: 10px 8px;
+  border: 1px solid rgba(142, 232, 255, .24);
+  background: rgba(0, 0, 0, .18);
+}
+
+.dsmon-upgrade-item span,
+.dsmon-upgrade-item small {
+  display: block;
+  font-size: 6px;
+  color: rgba(255, 249, 232, .54);
+}
+
+.dsmon-upgrade-item strong {
+  display: block;
+  margin: 6px 0 4px;
+  color: #fff;
+  font-size: 8px;
+}
+
+.dsmon-upgrade-item small {
+  color: #64ff7a;
+}
+
+.dsmon-popup-tip {
+  max-width: 620px;
+  margin: 0 auto 12px;
+  padding: 7px 10px;
+  border-left: 2px solid rgba(142, 232, 255, .56);
+  border-right: 2px solid rgba(142, 232, 255, .18);
+  color: rgba(255, 249, 232, .62);
+  font-size: 7px;
+  line-height: 1.7;
+}
+
+.dsmon-result-icon {
+  font-size: 58px;
+  line-height: 1;
+  margin: 2px 0 5px;
+  filter: drop-shadow(0 0 14px rgba(255, 216, 0, .18));
+}
+
+.result-card {
+  width: min(690px, 92vw);
+}
+
+.result-card #res-sub {
+  color: rgba(255, 249, 232, .82);
+}
+
+.dsmon-stars {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin: 6px 0 14px;
+}
+
+.dsmon-star {
+  display: inline-block;
+  font-size: 28px;
+  color: rgba(255, 249, 232, .13);
+  transform: translateY(0) scale(.95);
+  text-shadow: 2px 2px 0 #000;
+}
+
+.dsmon-star.earned {
+  color: #ffd800;
+  animation: dsmonStarPop .42s cubic-bezier(.2, 1.35, .3, 1) both;
+  text-shadow: 2px 2px 0 #000, 0 0 12px rgba(255, 216, 0, .24);
+}
+
+.dsmon-star:nth-child(2) { animation-delay: .08s; }
+.dsmon-star:nth-child(3) { animation-delay: .16s; }
+
+.dsmon-result-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 auto 12px;
+}
+
+.dsmon-result-metric {
+  padding: 9px 7px;
+  border: 1px solid rgba(142, 232, 255, .24);
+  background: rgba(0, 0, 0, .17);
+}
+
+.dsmon-result-metric span,
+.dsmon-result-metric small {
+  display: block;
+  font-size: 6px;
+  color: rgba(255, 249, 232, .48);
+}
+
+.dsmon-result-metric strong {
+  display: block;
+  margin: 5px 0 3px;
+  color: #fff;
+  font-size: 10px;
+}
+
+.dsmon-result-metric:first-child strong {
+  color: #64ff7a;
+}
+
+.dsmon-result-message {
+  display: grid;
+  gap: 4px;
+  margin: 0 auto 13px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 216, 0, .28);
+  background: rgba(255, 216, 0, .055);
+}
+
+.dsmon-result-message strong {
+  font-size: 7px;
+  color: var(--yellow, #ffd800);
+}
+
+.dsmon-result-message span {
+  font-size: 7px;
+  color: rgba(255, 249, 232, .60);
+  line-height: 1.6;
+}
+
+.dsmon-result-message.success {
+  border-color: rgba(100, 255, 122, .27);
+  background: rgba(100, 255, 122, .035);
+}
+
+.dsmon-result-message.success strong {
+  color: #64ff7a;
+}
+
+.dsmon-result-message.defeat {
+  border-color: rgba(255, 107, 107, .30);
+  background: rgba(255, 70, 70, .035);
+}
+
+.dsmon-result-message.defeat strong {
+  color: #ff9d9d;
+}
+
+.popup-main-action {
+  min-width: 245px;
+}
+
+.result-card .dsmon-btn {
+  margin: 5px;
+}
+
+@keyframes dsmonStarPop {
+  0% { opacity: 0; transform: translateY(8px) scale(.55); }
+  70% { opacity: 1; transform: translateY(-2px) scale(1.08); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 680px) {
+  .dsmon-popup-card {
+    padding: 20px 15px 18px;
+  }
+
+  .dsmon-evo-row {
+    gap: 7px;
+  }
+
+  .dsmon-evo-row img {
+    width: 125px;
+    height: 115px;
+  }
+
+  .dsmon-evo-upgrades,
+  .dsmon-result-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .popup-main-action {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@keyframes dsmonStepIn {
+  from {
+    opacity: 0;
+    transform: scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes dsmonHit {
+
+  0%,
+  100% {
+    transform: translateX(0);
+    filter: none;
+  }
+
+  25% {
+    transform: translateX(-14px);
+    filter: brightness(2);
+  }
+
+  50% {
+    transform: translateX(10px);
+    filter: sepia(1) saturate(3);
+  }
+}
+
+@keyframes dsmonAttack {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  45% {
+    transform: translateX(14px) scale(1.025);
+  }
+}
+
+.dsmon-fighter-wrap.enemy.attack .enemy-sprite {
+  animation: dsmonEnemyAttack .34s ease;
+}
+
+@keyframes dsmonEnemyAttack {
+
+  0%,
+  100% {
+    transform: scaleX(-1) translateX(0);
+  }
+
+  45% {
+    transform: scaleX(-1) translateX(14px) scale(1.025);
+  }
+}
+
+@media (max-width: 760px) {
+  .dsmon-game-shell {
+    padding: 0;
+  }
+
+  .dsmon-step {
+    width: 100vw;
+    min-height: 100vh;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  .dsmon-cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dsmon-card {
+    min-height: auto;
+  }
+
+  .dsmon-card-sprite-frame {
+    min-height: 145px;
+  }
+
+  .dsmon-card-sprite {
+    width: 145px;
+    height: 135px;
+  }
+
+  .dsmon-screen-kicker {
+    line-height: 1.7;
+  }
+
+  .dsmon-battle-hud {
+    grid-template-columns: 1fr;
+  }
+
+  .dsmon-vs {
+    display: none;
+  }
+
+  .dsmon-fighters {
+    min-height: 230px;
+    padding: 14px 3% 0;
+  }
+
+  .dsmon-fighter-wrap {
+    width: 48%;
+  }
+
+  .dsmon-fighter-sprite {
+    height: 150px;
+  }
+
+  .dsmon-battle-skills {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================
+   ARENAS ANIMADAS
+   ========================================================= */
+.dsmon-arena-preview-wrap {
+  width: 100%;
+  height: 125px;
+  overflow: hidden;
+  border: 2px solid rgba(142, 232, 255, .45);
+  background: #020711;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, .55);
+}
+
+.dsmon-arena-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+}
+
+.dsmon-arena-card {
+  overflow: hidden;
+}
+
+.dsmon-arena-card .dsmon-arena-icon {
+  font-size: 38px;
+}
+
+.dsmon-arena-bg {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  image-rendering: pixelated;
+}
+
+.dsmon-arena-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  display: none;
+  pointer-events: none;
+}
+
+.dsmon-arena-video.active {
+  display: block;
+}
+
+.dsmon-arena-overlay {
+  z-index: 1;
+}
+
+
+/* =========================================================
+   UPDATE DE LAYOUT DA BATALHA - VISTA POR CENÁRIO
+   ========================================================= */
+
+/* A tela pode continuar rolável em telas muito baixas, mas a barra
+   nativa do Chrome fica completamente invisível. */
+.dsmon-world-screen {
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dsmon-world-screen::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Evita a barra externa da página quando o jogo está aberto. */
+body:has(#dsmonGame:not(.hidden)) {
+  overflow: hidden;
+}
+
+/* Camadas dos mapas: GIFs ficam no fundo e o vídeo das RAÍZES DIGITAIS
+   passa a funcionar de verdade como camada da arena. */
+.dsmon-arena-bg {
+  z-index: 0;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+}
+
+.dsmon-arena-video {
+  z-index: 0.5;
+  object-fit: cover;
+  object-position: center center;
+  image-rendering: pixelated;
+  filter: saturate(1.08) contrast(1.03);
+}
+
+/* FOGO — mantém o vulcão e o pilar exatamente no centro visual. */
+.dsmon-arena-bg.fire {
+  background-image: url("../assets/imagens/Terra_Erros_Fatais.gif") !important;
+  background-position: center center !important;
+  background-size: cover !important;
+}
+
+/* PRAIA — o ponto de enquadramento privilegia a faixa de areia,
+   deixando água e palmeiras visíveis sem deslocar os controles. */
+.dsmon-arena-bg.water {
+  background-image: url("../assets/imagens/Paraiso_Dolphin.gif") !important;
+  background-position: center 57% !important;
+  background-size: cover !important;
+}
+
+/* RAÍZES DIGITAIS — o vídeo ocupa toda a arena. */
+.dsmon-arena-bg.electric {
+  background-image: none !important;
+  background-color: #080b14;
+}
+
+/* Frente dos DSMONs: centro da arena como eixo comum. */
+.dsmon-fighters {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: space-between;
+  padding-left: 16%;
+  padding-right: 16%;
+}
+
+.dsmon-fighter-wrap {
+  --dsmon-facing-flip: 1;
+  width: clamp(220px, 18vw, 290px);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.dsmon-fighter-sprite {
+  transform: scaleX(var(--dsmon-facing-flip, 1));
+  transform-origin: center center;
+}
+
+/* As animações preservam a orientação para o centro. */
+.dsmon-fighter-wrap.attack .dsmon-fighter-sprite {
+  animation: dsmonAttackFacing .34s ease;
+}
+
+.dsmon-fighter-wrap.hit .dsmon-fighter-sprite {
+  animation: dsmonHitFacing .34s ease;
+}
+
+@keyframes dsmonAttackFacing {
+  0%, 100% {
+    transform: translateX(0) scaleX(var(--dsmon-facing-flip, 1));
+  }
+  45% {
+    transform: translateX(14px) scaleX(var(--dsmon-facing-flip, 1)) scale(1.025);
+  }
+}
+
+@keyframes dsmonHitFacing {
+  0%, 100% {
+    transform: translateX(0) scaleX(var(--dsmon-facing-flip, 1));
+    filter: none;
+  }
+  25% {
+    transform: translateX(-14px) scaleX(var(--dsmon-facing-flip, 1));
+    filter: brightness(2);
+  }
+  50% {
+    transform: translateX(10px) scaleX(var(--dsmon-facing-flip, 1));
+    filter: sepia(1) saturate(3);
+  }
+}
+
+/* Remove a regra antiga que invertia todo inimigo sem considerar a arte. */
+.enemy-sprite {
+  transform: scaleX(var(--dsmon-facing-flip, 1));
+}
+
+.dsmon-fighter-wrap.enemy.attack .enemy-sprite {
+  animation: dsmonAttackFacing .34s ease;
+}
+
+/* FOGO — personagens entram na frente dos dois pilares laterais,
+   com o vulcão central livre ao fundo. */
+#screen-battle[data-arena="fire"] .dsmon-fighters {
+  min-height: 330px;
+  padding-top: 18px;
+  padding-left: 13%;
+  padding-right: 13%;
+}
+
+#screen-battle[data-arena="fire"] .dsmon-fighter-wrap {
+  transform: translateY(-2px);
+}
+
+/* PRAIA — os DSMONs ficam visualmente sobre a areia, não sobre a água. */
+#screen-battle[data-arena="water"] .dsmon-fighters {
+  min-height: 320px;
+  padding-top: 8px;
+  padding-left: 12%;
+  padding-right: 12%;
+}
+
+#screen-battle[data-arena="water"] .dsmon-fighter-wrap {
+  transform: translateY(-12px);
+}
+
+/* RAÍZES DIGITAIS — mesma composição da arena de fogo, mas com
+   enquadramento ligeiramente mais alto para o cenário digital. */
+#screen-battle[data-arena="electric"] .dsmon-fighters {
+  min-height: 325px;
+  padding-left: 14%;
+  padding-right: 14%;
+}
+
+#screen-battle[data-arena="electric"] .dsmon-fighter-wrap {
+  transform: translateY(-4px);
+}
+
+/* Painéis de batalha mantêm exatamente a mesma área para seleção
+   de poder em qualquer mapa. */
+.dsmon-log-wrap,
+.dsmon-battle-skills {
+  position: relative;
+  z-index: 4;
+}
+
+.dsmon-battle-log,
+.dsmon-skill {
+  backdrop-filter: blur(2px);
+}
+
+@media (max-width: 760px) {
+  .dsmon-fighters {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  #screen-battle[data-arena="fire"] .dsmon-fighters,
+  #screen-battle[data-arena="water"] .dsmon-fighters,
+  #screen-battle[data-arena="electric"] .dsmon-fighters {
+    padding-left: 3%;
+    padding-right: 3%;
+  }
+}
+
+/* =========================================================
+   UPDATE — BATALHA / BALANCEAMENTO / FLUXO DE DSMON
+   ========================================================= */
+
+/* Remove qualquer aparência de página comum durante a batalha. */
+.dsmon-world-screen,
+#screen-battle,
+.dsmon-game-shell,
+.dsmon-step {
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+
+.dsmon-world-screen::-webkit-scrollbar,
+#screen-battle::-webkit-scrollbar,
+.dsmon-game-shell::-webkit-scrollbar,
+.dsmon-step::-webkit-scrollbar {
+  width: 0 !important;
+  height: 0 !important;
+  display: none !important;
+}
+
+/* A batalha passa a usar uma composição fixa de jogo,
+   evitando que log/poderes e sprites fiquem se empurrando. */
+.battle-step {
+  height: calc(100vh - 48px) !important;
+  min-height: 680px !important;
+  max-height: none !important;
+  overflow: hidden !important;
+}
+
+.battle-step .dsmon-battle-content {
+  position: absolute !important;
+  inset: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+.battle-step .dsmon-battle-hud {
+  position: absolute !important;
+  top: 20px !important;
+  left: 24px !important;
+  right: 24px !important;
+  z-index: 8 !important;
+}
+
+/* Os DSMONs ficam na zona de cenário, com a base alinhada
+   à mesma altura em todas as arenas. */
+.battle-step .dsmon-fighters {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 38vh !important;
+  height: 34vh !important;
+  min-height: 235px !important;
+  padding: 0 !important;
+  z-index: 3 !important;
+  display: block !important;
+}
+
+.battle-step .dsmon-fighter-wrap {
+  position: absolute !important;
+  bottom: 0 !important;
+  width: clamp(180px, 22vw, 270px) !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-direction: column !important;
+}
+
+.battle-step #pw {
+  left: 15% !important;
+}
+
+.battle-step #ew {
+  right: 15% !important;
+}
+
+.battle-step .dsmon-fighter-sprite {
+  width: min(250px, 25vw) !important;
+  height: min(250px, 27vh) !important;
+  object-fit: contain !important;
+}
+
+/* FOGO — exatamente nas duas áreas dos pilares marcadas.
+   O centro fica reservado para o vulcão. */
+#screen-battle[data-arena="fire"] .dsmon-fighters {
+  bottom: 39vh !important;
+  height: 33vh !important;
+}
+
+#screen-battle[data-arena="fire"] #pw {
+  left: 14% !important;
+  transform: translateY(18px) !important;
+}
+
+#screen-battle[data-arena="fire"] #ew {
+  right: 14% !important;
+  transform: translateY(18px) !important;
+}
+
+/* PRAIA — criaturas ficam assentadas sobre a faixa de areia. */
+#screen-battle[data-arena="water"] .dsmon-fighters {
+  bottom: 39vh !important;
+  height: 31vh !important;
+}
+
+#screen-battle[data-arena="water"] #pw,
+#screen-battle[data-arena="water"] #ew {
+  transform: translateY(10px) !important;
+}
+
+/* RAÍZES DIGITAIS — mesma hierarquia de batalha, sem ocupar a área dos poderes. */
+#screen-battle[data-arena="electric"] .dsmon-fighters {
+  bottom: 38vh !important;
+  height: 33vh !important;
+}
+
+#screen-battle[data-arena="electric"] #pw,
+#screen-battle[data-arena="electric"] #ew {
+  transform: translateY(4px) !important;
+}
+
+/* Log e comandos em uma faixa inferior limpa. */
+.battle-step .dsmon-log-wrap {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 25vh !important;
+  transform: translateX(-50%) !important;
+  width: min(900px, calc(100% - 40px)) !important;
+  margin: 0 !important;
+  z-index: 7 !important;
+}
+
+.battle-step .dsmon-battle-log {
+  min-height: 58px !important;
+  box-sizing: border-box !important;
+}
+
+.battle-step .dsmon-matchup {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 22vh !important;
+  transform: translateX(-50%) !important;
+  width: min(900px, calc(100% - 40px)) !important;
+  margin: 0 !important;
+  z-index: 7 !important;
+}
+
+.battle-step .dsmon-turn {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 19.5vh !important;
+  transform: translateX(-50%) !important;
+  width: min(900px, calc(100% - 40px)) !important;
+  margin: 0 !important;
+  z-index: 7 !important;
+}
+
+.battle-step .dsmon-battle-skills {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 6.8vh !important;
+  transform: translateX(-50%) !important;
+  width: min(900px, calc(100% - 40px)) !important;
+  margin: 0 !important;
+  z-index: 8 !important;
+  gap: 8px !important;
+}
+
+.battle-step .dsmon-skill {
+  min-height: 62px !important;
+  padding: 8px 10px 7px !important;
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  grid-template-rows: auto auto !important;
+  align-items: center !important;
+  column-gap: 8px !important;
+  text-align: left !important;
+}
+
+.battle-step .dsmon-skill-name {
+  grid-column: 1 / 2;
+  font-size: 8px;
+}
+
+.battle-step .dsmon-skill small {
+  grid-column: 1 / 2;
+  font-size: 6px;
+  opacity: .92;
+}
+
+.battle-step .dsmon-skill em {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  font-style: normal;
+  font-size: 7px;
+  color: #8ee8ff;
+  white-space: nowrap;
+}
+
+.battle-step .dsmon-skill.out-of-pp {
+  opacity: .28;
+  filter: grayscale(.5);
+}
+
+.battle-step .dsmon-skill.out-of-pp em {
+  color: #ff8f8f;
+}
+
+.battle-step .battle-exit {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 1.7vh !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  z-index: 8 !important;
+  min-width: 250px !important;
+}
+
+/* ---------------------------------------------------------
+   RESULTADO — sem estrelas e com escolha de DSMON
+   --------------------------------------------------------- */
+.dsmon-stars {
+  display: none !important;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.result-actions .dsmon-btn {
+  min-width: 245px;
+}
+
+#btn-select-other {
+  border-color: rgba(255, 216, 0, .60);
+}
+
+/* ---------------------------------------------------------
+   EVOLUÇÃO — deixa claro o caminho entre as formas
+   --------------------------------------------------------- */
+.evolution-card {
+  width: min(820px, 94vw) !important;
+}
+
+.evolution-card .dsmon-evo-stage {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.evolution-card .dsmon-evo-arrow {
+  animation: evolutionArrowPulse .9s ease-in-out infinite alternate;
+}
+
+.evolution-card .dsmon-popup-tip {
+  border-left-color: rgba(255, 216, 0, .70);
+}
+
+@keyframes evolutionArrowPulse {
+  from { transform: translateX(0); opacity: .62; }
+  to { transform: translateX(5px); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .battle-step .dsmon-battle-hud {
+    left: 12px !important;
+    right: 12px !important;
+    top: 12px !important;
+  }
+
+  .battle-step .dsmon-fighter-wrap {
+    width: 38vw !important;
+  }
+
+  .battle-step #pw {
+    left: 7% !important;
+  }
+
+  .battle-step #ew {
+    right: 7% !important;
+  }
+
+  #screen-battle[data-arena="fire"] #pw {
+    left: 6% !important;
+  }
+
+  #screen-battle[data-arena="fire"] #ew {
+    right: 6% !important;
+  }
+
+  .battle-step .dsmon-log-wrap,
+  .battle-step .dsmon-matchup,
+  .battle-step .dsmon-turn,
+  .battle-step .dsmon-battle-skills {
+    width: calc(100% - 24px) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .battle-step {
+    min-height: 760px !important;
+    height: 100vh !important;
+  }
+
+  .battle-step .dsmon-battle-hud {
+    grid-template-columns: 1fr !important;
+  }
+
+  .battle-step .dsmon-vs {
+    display: none !important;
+  }
+
+  .battle-step .dsmon-fighters {
+    bottom: 47vh !important;
+    height: 25vh !important;
+  }
+
+  .battle-step .dsmon-fighter-wrap {
+    width: 44vw !important;
+  }
+
+  .battle-step .dsmon-fighter-sprite {
+    width: 170px !important;
+    height: 170px !important;
+  }
+
+  .battle-step .dsmon-battle-skills {
+    grid-template-columns: 1fr !important;
+    bottom: 8vh !important;
+  }
+
+  .battle-step .dsmon-log-wrap {
+    bottom: 32vh !important;
+  }
+
+  .battle-step .dsmon-matchup {
+    bottom: 28.5vh !important;
+  }
+
+  .battle-step .dsmon-turn {
+    bottom: 25.5vh !important;
+  }
+}
+
+/* Ajuste fino solicitado: posições finais do fogo e faixa inferior */
+#screen-battle[data-arena="fire"] .dsmon-fighters {
+  bottom: 31vh !important;
+  height: 34vh !important;
+}
+
+#screen-battle[data-arena="fire"] #pw {
+  left: 14% !important;
+  transform: translateY(8px) !important;
+}
+
+#screen-battle[data-arena="fire"] #ew {
+  right: 14% !important;
+  transform: translateY(8px) !important;
+}
+
+.battle-step .dsmon-log-wrap {
+  bottom: 33vh !important;
+}
+
+.battle-step .dsmon-matchup {
+  bottom: 29.5vh !important;
+}
+
+.battle-step .dsmon-turn {
+  bottom: 26.8vh !important;
+}
+
+.battle-step .dsmon-battle-skills {
+  bottom: 5.5vh !important;
+}
+
+.battle-step .dsmon-skill {
+  min-height: 58px !important;
+  padding: 7px 10px !important;
+}
+
+@media (max-width: 700px) {
+  #screen-battle[data-arena="fire"] .dsmon-fighters {
+    bottom: 47vh !important;
+    height: 25vh !important;
+  }
+
+  .battle-step .dsmon-log-wrap { bottom: 32vh !important; }
+  .battle-step .dsmon-matchup { bottom: 28.5vh !important; }
+  .battle-step .dsmon-turn { bottom: 25.5vh !important; }
+  .battle-step .dsmon-battle-skills { bottom: 8vh !important; }
+}
+
+/* =========================================================
+   RESTAURAÇÃO DO LAYOUT DO VULCÃO — COMO NA VERSÃO ANTERIOR
+   ---------------------------------------------------------
+   O vulcão volta ao posicionamento que estava antes da alteração
+   para colocar os DSMONs diretamente sobre os pilares laterais.
+   ========================================================= */
+#screen-battle[data-arena="fire"] .dsmon-fighters {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 330px !important;
+  box-sizing: border-box !important;
+  padding: 18px 13% 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+}
+
+#screen-battle[data-arena="fire"] .dsmon-fighter-wrap {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: clamp(220px, 18vw, 290px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  text-align: center !important;
+  transform: translateY(-2px) !important;
+}
+
+#screen-battle[data-arena="fire"] .dsmon-fighter-sprite {
+  width: min(256px, 30vw) !important;
+  height: 256px !important;
+  object-fit: contain !important;
+}
+
+/* =========================================================
+   UPDATE FINAL — LAYOUT DA BATALHA / PODERES
+   ---------------------------------------------------------
+   Ajuste visual para a área inferior da batalha:
+   - 4 poderes em 2x2 bem alinhados
+   - PP e informações sem apertar o texto
+   - espaço real entre poderes e botão de saída
+   - log / turno / poderes em uma faixa inferior organizada
+   - mantém o estilo pixelado do DSMON
+   ========================================================= */
+
+.battle-step {
+  position: relative !important;
+  height: 100vh !important;
+  min-height: 720px !important;
+  max-height: none !important;
+  overflow: hidden !important;
+}
+
+.battle-step .dsmon-battle-content {
+  position: absolute !important;
+  inset: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* HUD fica preso no topo e não interfere na arena. */
+.battle-step .dsmon-battle-hud {
+  position: absolute !important;
+  top: 22px !important;
+  left: 26px !important;
+  right: 26px !important;
+  z-index: 12 !important;
+}
+
+/* Faixa do log: centrada, com largura igual à área dos poderes. */
+.battle-step .dsmon-log-wrap {
+  left: 50% !important;
+  bottom: 35.0vh !important;
+  width: min(960px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+  z-index: 9 !important;
+}
+
+.battle-step .dsmon-battle-log {
+  min-height: 62px !important;
+  padding: 12px 16px !important;
+  border-width: 2px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.battle-step .dsmon-matchup {
+  left: 50% !important;
+  bottom: 31.8vh !important;
+  width: min(960px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  text-align: center !important;
+  z-index: 9 !important;
+}
+
+.battle-step .dsmon-turn {
+  left: 50% !important;
+  bottom: 29.0vh !important;
+  width: min(960px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  padding: 0 8px !important;
+  text-align: center !important;
+  z-index: 9 !important;
+}
+
+/* Área principal dos quatro poderes. */
+.battle-step .dsmon-battle-skills {
+  left: 50% !important;
+  bottom: 8.0vh !important;
+  width: min(960px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  grid-auto-rows: 64px !important;
+  gap: 10px 12px !important;
+  z-index: 11 !important;
+}
+
+/* Cada poder vira um cartão limpo e previsível. */
+.battle-step .dsmon-skill {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 64px !important;
+  height: 64px !important;
+  box-sizing: border-box !important;
+  padding: 8px 14px !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  grid-template-rows: 1fr auto !important;
+  align-items: center !important;
+  column-gap: 12px !important;
+  text-align: left !important;
+  border: 2px solid rgba(42, 157, 232, .95) !important;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .28) !important;
+  overflow: hidden !important;
+}
+
+.battle-step .dsmon-skill:hover:not(:disabled) {
+  transform: translateY(-2px) !important;
+  border-color: #f5a800 !important;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .30) !important;
+}
+
+.battle-step .dsmon-skill-name {
+  grid-column: 1 / 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  font-size: 8px !important;
+  line-height: 1.2 !important;
+}
+
+.battle-step .dsmon-skill small {
+  grid-column: 1 / 2 !important;
+  grid-row: 2 !important;
+  margin-top: 2px !important;
+  font-size: 6px !important;
+  line-height: 1.2 !important;
+  opacity: .92 !important;
+}
+
+.battle-step .dsmon-skill em {
+  grid-column: 2 / 3 !important;
+  grid-row: 1 / 3 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  font-style: normal !important;
+  font-size: 7px !important;
+  color: #8ee8ff !important;
+  white-space: nowrap !important;
+  padding: 5px 7px !important;
+  border: 1px solid rgba(142, 232, 255, .38) !important;
+  background: rgba(142, 232, 255, .05) !important;
+}
+
+.battle-step .dsmon-skill.out-of-pp em {
+  color: #ff8f8f !important;
+  border-color: rgba(255, 143, 143, .38) !important;
+}
+
+/* Botão de saída ganha seu próprio espaço, abaixo dos poderes. */
+.battle-step .battle-exit {
+  left: 50% !important;
+  bottom: 1.35vh !important;
+  transform: translateX(-50%) !important;
+  min-width: 270px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 8px 18px !important;
+  z-index: 12 !important;
+}
+
+/* Evita que o botão seja coberto visualmente pela última fileira. */
+.battle-step .dsmon-battle-skills + .battle-exit {
+  pointer-events: auto !important;
+}
+
+/* A camada de cenário permanece por trás de todos os controles. */
+.battle-step .dsmon-arena-bg,
+.battle-step .dsmon-arena-video,
+.battle-step .dsmon-arena-overlay {
+  z-index: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .battle-step .dsmon-battle-hud {
+    top: 14px !important;
+    left: 14px !important;
+    right: 14px !important;
+  }
+
+  .battle-step .dsmon-log-wrap,
+  .battle-step .dsmon-matchup,
+  .battle-step .dsmon-turn,
+  .battle-step .dsmon-battle-skills {
+    width: calc(100% - 28px) !important;
+  }
+
+  .battle-step .dsmon-battle-skills {
+    gap: 8px !important;
+    grid-auto-rows: 62px !important;
+  }
+
+  .battle-step .dsmon-skill {
+    min-height: 62px !important;
+    height: 62px !important;
+    padding: 7px 10px !important;
+    column-gap: 8px !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .battle-step {
+    min-height: 760px !important;
+  }
+
+  .battle-step .dsmon-battle-skills {
+    bottom: 8.8vh !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-rows: 58px !important;
+    gap: 7px !important;
+  }
+
+  .battle-step .dsmon-skill {
+    min-height: 58px !important;
+    height: 58px !important;
+  }
+
+  .battle-step .battle-exit {
+    bottom: 1.0vh !important;
+    min-width: 240px !important;
+  }
+}
+
+/* =========================================================
+   DSMON — TELAS REALMENTE FULLSCREEN (2026-10)
+   Sem painel externo na seleção, arena ou batalha.
+   Preserve os cartões interativos e a lógica existente.
+   ========================================================= */
+#dsmonGame.dsmon-world-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#dsmonGame .dsmon-game-shell {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 0;
+  margin: 0;
+}
+#dsmonGame .dsmon-step {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+}
+/* Retira as quinas desenhadas no contorno da antiga janela. */
+#dsmonGame .dsmon-step::before,
+#dsmonGame .dsmon-step::after { display: none !important; }
+#dsmonGame #screen-chars,
+#dsmonGame #screen-arena {
+  padding: clamp(20px, 3vw, 52px) clamp(16px, 4vw, 72px);
+  overflow: visible;
+  background: linear-gradient(180deg,rgba(4,9,24,.91),rgba(5,11,24,.77));
+}
+/* Ocupa toda a largura útil em vez de concentrar tudo no centro. */
+#dsmonGame .dsmon-cards-row {
+  width: 100%;
+  max-width: 1600px;
+  gap: clamp(12px, 2vw, 28px);
+}
+#dsmonGame #screen-battle {
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background: #071323;
+}
+#dsmonGame #screen-battle .dsmon-battle-content { width: 100%; height: 100%; }
+#dsmonGame #screen-battle .dsmon-battle-hud { left: clamp(12px,2vw,36px) !important; right: clamp(12px,2vw,36px) !important; }
+#dsmonGame #screen-battle .dsmon-log-wrap,
+#dsmonGame #screen-battle .dsmon-matchup,
+#dsmonGame #screen-battle .dsmon-turn,
+#dsmonGame #screen-battle .dsmon-battle-skills {
+  width: min(1400px, calc(100% - 5vw)) !important;
+}
+@media (max-width: 760px) {
+  #dsmonGame #screen-chars,
+  #dsmonGame #screen-arena { padding: 20px 12px 32px; }
+  #dsmonGame .dsmon-cards-row {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    max-width: 100%;
+  }
+  #dsmonGame #screen-battle .dsmon-log-wrap,
+  #dsmonGame #screen-battle .dsmon-matchup,
+  #dsmonGame #screen-battle .dsmon-turn,
+  #dsmonGame #screen-battle .dsmon-battle-skills {
+    width: calc(100% - 20px) !important;
+  }
+}
+
+
+/* =========================================================
+   AJUSTE FINO SOLICITADO PELO USUÁRIO
+   - enquadrar melhor HUD, log e botões
+   - afastar comandos dos sprites
+   - manter somente ajustes visuais pontuais
+   ========================================================= */
+
+.battle-step .dsmon-battle-hud {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) !important;
+  align-items: start !important;
+  gap: 16px !important;
+}
+
+.battle-step .dsmon-fighter-hud {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 104px !important;
+  padding: 10px 12px !important;
+  box-sizing: border-box !important;
+}
+
+.battle-step .dsmon-hud-top {
+  margin-bottom: 8px !important;
+}
+
+.battle-step .dsmon-hp-row {
+  grid-template-columns: auto minmax(0, 1fr) auto !important;
+  gap: 8px !important;
+}
+
+.battle-step .dsmon-hp-bg {
+  min-width: 0 !important;
+}
+
+.battle-step #hp-val,
+.battle-step #he-val {
+  min-width: 72px !important;
+  text-align: right !important;
+}
+
+.battle-step .dsmon-status-row {
+  min-height: 12px !important;
+  margin-top: 6px !important;
+  color: #fff2af !important;
+  font-size: 8px !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Sobe a área dos sprites e deixa mais respiro para os botões. */
+.battle-step .dsmon-fighters,
+#screen-battle[data-arena="fire"] .dsmon-fighters,
+#screen-battle[data-arena="water"] .dsmon-fighters,
+#screen-battle[data-arena="electric"] .dsmon-fighters {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 41vh !important;
+  height: 27vh !important;
+  min-height: 220px !important;
+  padding: 0 10% !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+}
+
+.battle-step .dsmon-fighter-wrap,
+#screen-battle[data-arena="fire"] .dsmon-fighter-wrap {
+  position: relative !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: clamp(180px, 20vw, 270px) !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  transform: none !important;
+}
+
+.battle-step .dsmon-fighter-sprite,
+#screen-battle[data-arena="fire"] .dsmon-fighter-sprite {
+  width: min(230px, 24vw) !important;
+  height: min(230px, 24vh) !important;
+  object-fit: contain !important;
+}
+
+/* Faixa inferior mais baixa e bem separada da arena. */
+.battle-step .dsmon-log-wrap {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 28.8vh !important;
+  width: min(980px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+}
+
+.battle-step .dsmon-matchup {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 25.2vh !important;
+  width: min(980px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+}
+
+.battle-step .dsmon-turn {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 22.6vh !important;
+  width: min(980px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+}
+
+.battle-step .dsmon-battle-skills {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 7.0vh !important;
+  width: min(980px, calc(100% - 56px)) !important;
+  transform: translateX(-50%) !important;
+  gap: 12px !important;
+}
+
+.battle-step .dsmon-skill {
+  min-height: 66px !important;
+  height: 66px !important;
+}
+
+.battle-step .battle-exit {
+  position: absolute !important;
+  left: 50% !important;
+  bottom: 1.3vh !important;
+  transform: translateX(-50%) !important;
+  min-width: 280px !important;
+  height: 46px !important;
+}
+
+@media (max-width: 900px) {
+  .battle-step .dsmon-fighters,
+  #screen-battle[data-arena="fire"] .dsmon-fighters,
+  #screen-battle[data-arena="water"] .dsmon-fighters,
+  #screen-battle[data-arena="electric"] .dsmon-fighters {
+    bottom: 43vh !important;
+    height: 23vh !important;
+    min-height: 200px !important;
+    padding: 0 7% !important;
+  }
+
+  .battle-step .dsmon-fighter-sprite,
+  #screen-battle[data-arena="fire"] .dsmon-fighter-sprite {
+    width: min(190px, 25vw) !important;
+    height: min(190px, 22vh) !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .battle-step .dsmon-battle-hud {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .battle-step .dsmon-vs {
+    display: none !important;
+  }
+
+  .battle-step .dsmon-fighters,
+  #screen-battle[data-arena="fire"] .dsmon-fighters,
+  #screen-battle[data-arena="water"] .dsmon-fighters,
+  #screen-battle[data-arena="electric"] .dsmon-fighters {
+    bottom: 46vh !important;
+    height: 20vh !important;
+    min-height: 180px !important;
+    padding: 0 5% !important;
+  }
+
+  .battle-step .dsmon-fighter-wrap,
+  #screen-battle[data-arena="fire"] .dsmon-fighter-wrap {
+    width: 42vw !important;
+  }
+
+  .battle-step .dsmon-fighter-sprite,
+  #screen-battle[data-arena="fire"] .dsmon-fighter-sprite {
+    width: min(156px, 34vw) !important;
+    height: min(156px, 18vh) !important;
+  }
+
+  .battle-step .dsmon-log-wrap {
+    bottom: 31.2vh !important;
+    width: calc(100% - 20px) !important;
+  }
+
+  .battle-step .dsmon-matchup {
+    bottom: 27.6vh !important;
+    width: calc(100% - 20px) !important;
+  }
+
+  .battle-step .dsmon-turn {
+    bottom: 24.8vh !important;
+    width: calc(100% - 20px) !important;
+  }
+
+  .battle-step .dsmon-battle-skills {
+    width: calc(100% - 20px) !important;
+    grid-template-columns: 1fr !important;
+    bottom: 7.2vh !important;
+  }
+
+  .battle-step .battle-exit {
+    bottom: 1.1vh !important;
+    min-width: 220px !important;
+  }
+}
+
+/* Ajuste exclusivo: separacao entre golpes e botao sair da batalha. */
+.battle-step .dsmon-battle-skills {
+  bottom: max(92px, 10.5vh) !important;
+}
+.battle-step .battle-exit {
+  bottom: 12px !important;
+  height: 44px !important;
+}
+@media (max-width: 700px) {
+  .battle-step .dsmon-battle-skills {
+    bottom: 80px !important;
+  }
+  .battle-step .battle-exit {
+    bottom: 10px !important;
+    height: 44px !important;
+  }
+}
+
+
+/* Ajuste solicitado: aumentar o nome dos ataques */
+.battle-step .dsmon-skill-name {
+  font-size: 10px !important;
+  line-height: 1.28 !important;
+}
+
+.battle-step .dsmon-skill small {
+  font-size: 7px !important;
+  line-height: 1.2 !important;
+}
+
+@media (max-width: 700px) {
+  .battle-step .dsmon-skill-name {
+    font-size: 9px !important;
+  }
+
+  .battle-step .dsmon-skill small {
+    font-size: 6px !important;
+  }
+}
+
+
+/* Ajuste solicitado: evitar sobreposição da janela de log com os ataques */
+.battle-step .dsmon-battle-log {
+  min-height: 54px !important;
+  padding: 10px 14px !important;
+  line-height: 1.45 !important;
+}
+
+.battle-step .dsmon-log-wrap {
+  bottom: 31.6vh !important;
+}
+
+.battle-step .dsmon-matchup {
+  bottom: 27.7vh !important;
+}
+
+.battle-step .dsmon-turn {
+  bottom: 24.8vh !important;
+}
+
+.battle-step .dsmon-battle-skills {
+  bottom: 8.6vh !important;
+}
+
+.battle-step .battle-exit {
+  bottom: 1.4vh !important;
+}
+
+@media (max-width: 700px) {
+  .battle-step .dsmon-log-wrap {
+    bottom: 34.2vh !important;
+  }
+
+  .battle-step .dsmon-matchup {
+    bottom: 30.0vh !important;
+  }
+
+  .battle-step .dsmon-turn {
+    bottom: 26.8vh !important;
+  }
+
+  .battle-step .dsmon-battle-skills {
+    bottom: 8.4vh !important;
+  }
+}

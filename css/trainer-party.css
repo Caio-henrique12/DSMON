@@ -1,0 +1,24 @@
+/* Trocas de equipes em batalhas DSMON — somente a exploração. */
+#screen-battle .dsmon-fighter-wrap.dsmon-team-leave .dsmon-fighter-sprite {
+  animation:dsmon-recall .48s ease-in forwards!important;
+}
+#screen-battle .dsmon-fighter-wrap.dsmon-team-enter .dsmon-fighter-sprite {
+  animation:dsmon-send .6s cubic-bezier(.2,.85,.2,1) both!important;
+}
+@keyframes dsmon-recall {to{opacity:0;filter:brightness(2);transform:scale(.12) scaleX(var(--dsmon-facing-flip,1)) translateY(-45px)}}
+@keyframes dsmon-send {from{opacity:0;filter:brightness(2);transform:scale(.12) scaleX(var(--dsmon-facing-flip,1)) translateY(-45px)}to{opacity:1;filter:brightness(1);transform:scale(1) scaleX(var(--dsmon-facing-flip,1))}}
+.dsmon-world-switch {position:fixed;inset:0;z-index:11050;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(1,6,18,.9);box-sizing:border-box;overflow:auto}
+.dsmon-world-switch.hidden{display:none!important}
+.dsmon-world-switch-card{width:min(640px,100%);max-height:min(90dvh,760px);overflow:auto;padding:clamp(16px,3vw,28px);box-sizing:border-box;border:3px solid #ffcc00;background:#061529;color:#fff;box-shadow:0 20px 60px #000a;text-align:center}
+.dsmon-world-switch-card h2{font-family:'Press Start 2P',monospace;font-size:clamp(12px,2vw,18px);line-height:1.6;color:#ffda22}
+.dsmon-world-switch-card p{font-size:clamp(10px,1.3vw,14px);line-height:1.5}
+.dsmon-world-switch-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:20px 0}
+.dsmon-world-switch-option{min-width:0;min-height:118px;border:2px solid #4774a8;background:#14284d;color:white;padding:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:inherit;font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.dsmon-world-switch-option:hover,.dsmon-world-switch-option:focus-visible{outline:3px solid #ffce1a;background:#25426e}
+.dsmon-world-switch-option img{height:68px;width:96px;max-width:100%;object-fit:contain}
+@media(prefers-reduced-motion:reduce){#screen-battle .dsmon-fighter-wrap.dsmon-team-leave .dsmon-fighter-sprite,#screen-battle .dsmon-fighter-wrap.dsmon-team-enter .dsmon-fighter-sprite{animation:none!important}}
+/* A grade responsiva original força display:inline-flex nos botões; estes seletores
+   mais específicos garantem que SAIR e TROCAR obedeçam ao estado da batalha. */
+#screen-battle .dsmon-battle-actions #btn-switch-world.hidden,
+#screen-battle .dsmon-battle-actions #btn-exit-battle.hidden {display:none!important}
+#screen-battle .dsmon-battle-actions #btn-switch-world:disabled {opacity:.55;cursor:not-allowed}

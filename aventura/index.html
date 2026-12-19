@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#c81810">
+<title>DSMON RPG</title>
+<meta name="description" content="DSMON RPG com cidade, rotas, batalhas, quiz e evoluções originais.">
+
+
+
+
+<!-- Mesmos ícones oficiais da tela inicial; links relativos ao diretório aventura/. -->
+<link rel="icon" type="image/x-icon" href="../assets/icons/favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/png" href="../assets/icons/favicon-32x32.png?v=1" sizes="32x32">
+<link rel="icon" type="image/png" href="../assets/icons/favicon-16x16.png?v=1" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png?v=1">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/dsmon.css">
+<link rel="stylesheet" href="css/dsmon-theme.css">
+<link rel="stylesheet" href="css/region-discovery.css">
+<link rel="stylesheet" href="../css/original-main-menu-shared.css">
+<link rel="stylesheet" href="css/pause-redesign.css">
+<link rel="stylesheet" href="css/admin.css">
+<link rel="stylesheet" href="css/party-storage.css">
+<link rel="stylesheet" href="../css/dsmon-scrollbars.css">
+<link rel="stylesheet" href="../css/elemental-types.css">
+<link rel="stylesheet" href="css/elemental-types-adventure.css">
+<link rel="stylesheet" href="css/responsive-viewport.css">
+<link rel="stylesheet" href="css/main-quest-hud.css">
+</head>
+<body>
+<div id="wrap">
+  <div id="screen">
+    <!-- 480x320 internal resolution (game logic uses 240x160 via a 2x transform)
+         so 32px source art renders at native detail -->
+    <canvas id="game" width="480" height="320"></canvas>
+    <!-- Objetivo principal contextual: acompanha flags, captura e insígnias existentes. -->
+    <aside id="main-quest-hud" class="main-quest-hud hidden" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true">
+      <div class="mq-heading"><span class="mq-pixel">◆</span> MAIN QUESTS</div>
+      <div class="mq-name"></div>
+      <div class="mq-detail"></div>
+    </aside>
+
+    <!-- Faixa não interativa de descoberta, abaixo de diálogos/menus. -->
+    <div id="region-notice" class="region-notice" role="status" aria-live="polite" aria-atomic="true" aria-hidden="true">
+      <span id="region-kicker" class="region-kicker"></span>
+      <strong id="region-name" class="region-name"></strong>
+      <span class="region-pixels" aria-hidden="true">✦ ◇ ✦</span>
+    </div>
+    <div id="adventure-type-guide" class="elemental-guide" hidden role="region" aria-label="Tabela elemental">
+      <div class="elemental-guide-top"><strong>GUIA ELEMENTAL</strong><button class="elemental-guide-close" type="button">FECHAR ✕</button></div>
+      <div class="elemental-guide-body"></div>
+    </div>
+    <div id="adventure-type-feedback" class="adventure-elemental-feedback" aria-live="polite" aria-atomic="true"></div>
+    <!-- Battle HUD (info boxes) -->
+    <div id="enemy-box" class="info-box hidden">
+      <div class="ib-row1"><span class="ib-name"></span><span class="ib-lv"></span></div>
+      <div class="ib-row2">
+        <span class="ib-status"></span>
+        <div class="hp-outer"><div class="hp-label">HP</div><div class="hp-track"><div class="hp-fill"></div></div></div>
+      </div>
+      <div class="ib-hpnum"></div>
+      <div class="ib-balls"></div>
+    </div>
+    <div id="player-box" class="info-box hidden">
+      <div class="ib-row1"><span class="ib-name"></span><span class="ib-lv"></span></div>
+      <div class="ib-row2">
+        <span class="ib-status"></span>
+        <div class="hp-outer"><div class="hp-label">HP</div><div class="hp-track"><div class="hp-fill"></div></div></div>
+      </div>
+      <div class="ib-hpnum"></div>
+      <div class="exp-track"><div class="exp-fill"></div></div>
+    </div>
+
+    <!-- Dialog box -->
+    <div id="dialog" class="gba-box hidden">
+      <div id="dialog-text"></div>
+      <div id="dialog-arrow" class="hidden">&#9660;</div>
+    </div>
+
+    <!-- Dynamic menu layer (battle menu, moves, party, bag, shop, etc.) -->
+    <div id="menu-layer"></div>
+
+    <!-- Touch controls: overlaid INSIDE the game, mobile-RPG style -->
+    <div id="touch-controls">
+      <div id="dpad">
+        <button data-k="up" id="tc-up">&#9650;</button>
+        <button data-k="left" id="tc-left">&#9664;</button>
+        <button data-k="right" id="tc-right">&#9654;</button>
+        <button data-k="down" id="tc-down">&#9660;</button>
+      </div>
+      <div id="action-pad">
+        <button data-k="start" id="tc-start">START</button>
+        <button data-k="b" id="tc-b">B</button>
+        <button data-k="a" id="tc-a">A</button>
+      </div>
+    </div>
+
+    <!-- Fade overlay for transitions -->
+    <div id="fade"></div>
+  </div>
+</div>
+
+<!-- Portrait blocker for touch devices -->
+<div id="rotate-overlay">
+  <div>
+    <div style="font-size:42px">&#128260;</div>
+    <p>Gire seu dispositivo</p>
+    <p style="font-size:10px;opacity:.7">DSMON funciona melhor na horizontal</p>
+  </div>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/audio-bridge.js"></script>
+<script src="js/region-discovery.js"></script>
+<script src="../js/elemental-types.js"></script>
+<script src="../js/elemental-guide.js"></script>
+<script src="js/data/types.js"></script>
+<script src="js/data/moves.js"></script>
+<script src="../js/progression-core.js"></script>
+<script src="../js/biome-catalog.js"></script>
+<script src="js/data/species.js"></script>
+<script src="js/data/sprites.js"></script>
+<script src="js/data/assets.js"></script>
+<script src="js/data/items.js"></script>
+<script src="js/data/maps.js"></script>
+<script src="js/data/expansion-maps.js"></script>
+<script src="js/data/expansion-config.js"></script>
+<script src="js/data/visual-compat.js"></script>
+<script src="js/data/visual-world.js"></script>
+<script src="js/data/forest-rework.js"></script>
+<script src="js/data/forest-compat.js"></script>
+<script src="js/data/region-polish.js"></script>
+<script src="js/data/region-interiors.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/save.js"></script>
+<script src="js/party-storage.js"></script>
+<script src="js/battle-environments.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/story.js"></script>
+<script src="js/campaign.js"></script>
+<script src="js/main-quest-hud.js"></script>
+<script src="js/educational-world.js"></script>
+<script src="js/building-labels.js"></script>
+<script src="js/overworld.js"></script>
+<script src="js/adventure-bridge.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+/* =========================================================
+   CARDS DE DSMON - número sem sobrepor títulos ou níveis
+   ========================================================= */
+/* Agora o número faz parte do cabeçalho, sem position: absolute. */
+.dsmon-creature-card .dsmon-card-topline {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 25px;
+  margin: 3px 4px 9px;
+  flex-wrap: wrap;
+}
+.dsmon-creature-card .dsmon-card-brand {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  line-height: 1.8;
+  min-width: 0;
+}
+.dsmon-creature-card .dsmon-card-index {
+  position: static;
+  inset: auto;
+  display: inline-block;
+  padding: 4px 6px;
+  color: #ffe676;
+  font-size: 8px;
+  line-height: 1.5;
+  border: 1px solid rgba(255, 216, 0, .45);
+  background: rgba(255, 216, 0, .08);
+  white-space: nowrap;
+}
+.dsmon-creature-card .dsmon-card-level {
+  max-width: 100%;
+  flex: 0 1 auto;
+  text-align: right;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+/* Seleção indicada com borda dourada. Remove o texto sobreposto ao card. */
+.dsmon-creature-card.selected::after { display: none; }
+.dsmon-creature-card.selected .dsmon-card-index {
+  color: #111018;
+  background: var(--yellow);
+}
+.dsmon-creature-card .dsmon-card-info h3 { overflow-wrap: anywhere; line-height: 1.65; }
+.dsmon-creature-card .dsmon-card-stats { min-width: 0; }
+.dsmon-creature-card .dsmon-card-stats > span { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 690px) {
+  .dsmon-creature-card .dsmon-card-topline { gap: 7px; }
+  .dsmon-creature-card .dsmon-card-level { font-size: 7px; }
+}
